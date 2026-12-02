@@ -1,0 +1,49 @@
+The following are the six OCL statements:
+
+-- 1. Every appointment must have a start time earlier than its end time.
+context Appointment
+inv startBeforeEnd:
+  self.startTime < self.endTime
+
+-- 2. Every referral must identify a referring professional.
+context Referral
+inv hasReferringProfessional:
+  self.referringProfessional->notEmpty()
+
+-- 3. Every referral must identify a requested specialty or professional.
+context Referral
+inv hasRequestedSpecialtyOrProfessional:
+  self.requestedSpecialty->notEmpty()
+  or self.requestedProfessional->notEmpty()
+
+-- 4. A booked appointment must be within the availability period of the professional's schedule.
+context Appointment
+inv withinAvailability:
+  not self.isCancelled() implies (
+    self.slot.healthcareProfessional = self.healthcareProfessional
+    and self.slot.date = self.date
+    and self.slot.startTime <= self.startTime
+    and self.endTime <= self.slot.endTime)
+
+-- 5. A professional may not be double booked.
+context Appointment
+inv noProfessionalDoubleBooking:
+  not self.isCancelled() implies
+    Appointment.allInstances()
+      ->excluding(self)
+      ->select(o | not o.isCancelled()
+                   and o.healthcareProfessional = self.healthcareProfessional)
+      ->forAll(o | not (self.date = o.date
+                        and self.startTime < o.endTime
+                        and o.startTime < self.endTime))
+
+-- 6. No resource may be double booked.
+context Appointment
+inv noResourceDoubleBooking:
+  not self.isCancelled() implies
+    self.resources->forAll(r |Appointment.allInstances()
+                              ->excluding(self)
+                              ->select(o | not o.isCancelled() and o.resources->includes(r))
+                              ->forAll(o | not (self.date = o.date
+                                                and self.startTime < o.endTime
+                                                and o.startTime < self.endTime)))
