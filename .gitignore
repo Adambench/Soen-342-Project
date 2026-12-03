@@ -5,9 +5,13 @@ claude.md
 **/claude.md
 .claude/
 
-# Java build output and files the PoC writes
+# Java build output and files the programs write
 poc/out/
 poc/export/
+app/target/
+app/export/
+app/data/*.db
+app/data/*.db-journal
 *.class
 
 # OS / IDE files

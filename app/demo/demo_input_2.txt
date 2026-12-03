@@ -1,0 +1,117 @@
+ST1
+12
+P1
+09:55
+0
+HP2
+19
+A1
+Palpitations, normal ECG
+Mild arrhythmia
+Reduce caffeine
+Control in two days
+Y
+MED4
+10 mg
+once a day
+90 days
+
+Y
+2026-11-04
+14:00
+Y
+Call the clinic if the palpitations return.
+20
+P1
+22
+R1
+2
+0
+ST2
+29
+Ultrasound machine
+2
+31
+S3
+RES1,RES4,RES5
+27
+
+
+0
+ST1
+8
+
+
+
+
+15
+
+
+0
+ST2
+28
+Travel certificate
+Family Medicine
+N
+N
+0
+ST1
+7
+P3
+S6
+HP1
+
+2026-11-02
+11:30
+9
+A7
+12
+P3
+11:25
+0
+HP1
+19
+A7
+Fit to travel
+No condition
+None
+
+N
+N
+Y
+
+0
+ST1
+35
+A1
+35
+A7
+Travel certificate
+40
+Photocopy
+2.50
+
+36
+INV1
+20
+Cash
+36
+INV1
+22.50
+Debit card
+36
+INV1
+0
+P1
+7
+S1
+HP1
+
+2026-11-09
+10:00
+11
+A8
+11
+A3
+0
+
