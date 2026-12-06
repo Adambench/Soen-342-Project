@@ -14,6 +14,7 @@ import ats.domain.MedicalService;
 import ats.domain.Patient;
 import ats.domain.Permission;
 import ats.domain.Referral;
+import ats.domain.Resource;
 import ats.domain.SchedulingPolicy;
 import ats.domain.SlotUnavailableException;
 import ats.domain.UnitOfWork;
@@ -149,6 +150,10 @@ public class BookingController {
         }
         if (currentService.isRequiresReferral() && selectedReferral == null) {
             throw new BookingException("referral required: run verifyReferralRequirement and selectReferral first");
+        }
+        Resource taken = currentService.findUnavailableResource(heldSlot, null);
+        if (taken != null) { // checked before an id is taken, so a refused booking leaves no gap
+            throw new BookingException("required resource unavailable (" + taken.getName() + ")");
         }
         Appointment a = new Appointment(uow.nextId("A"));
         a.assignSlot(currentPatient, currentService, heldSlot);

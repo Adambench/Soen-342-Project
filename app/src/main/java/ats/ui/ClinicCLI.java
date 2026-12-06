@@ -19,6 +19,7 @@ import ats.domain.Patient;
 import ats.domain.Permission;
 import ats.domain.RecurrencePattern;
 import ats.domain.Referral;
+import ats.domain.Resource;
 import ats.domain.ReferralStatus;
 import ats.domain.ResourceType;
 import ats.domain.Role;
@@ -197,9 +198,9 @@ public class ClinicCLI {
         if (!clinic.session.getUser().can(Permission.SEARCH_PATIENT)) {
             return console.required("Patient id");
         }
-        String id = console.optional("Patient id (blank to search)");
+        String id = console.optional("Patient id (blank = list the patients)");
         if (id == null) {
-            searchPatient();
+            print(clinic.patientController.listPatients(), "No patient registered yet.");
             id = console.required("Patient id");
         }
         return id;
@@ -322,7 +323,15 @@ public class ClinicCLI {
             clinic.bookingController.selectReferral(console.orDefault("Referral id", referrals.get(0).getReferralId()));
             System.out.println("referral linked to the appointment request");
         }
+        Set<Resource> required = clinic.services.findById(serviceId).getRequiredResources();
+        if (!required.isEmpty()) { // Allocate required resources, included in UC3
+            System.out.println("The service requires: " + join(required.stream().map(Resource::toString).toList()));
+        }
         Appointment a = clinic.bookingController.bookAppointment(patientId, professionalId, serviceId, locationId, date, time);
+        if (!required.isEmpty()) {
+            System.out.println("Resources reserved for " + a.getDate() + " " + a.getStartTime() + "-" + a.getEndTime() + ": "
+                    + join(a.getReservedResources().stream().map(Resource::getName).toList()));
+        }
         System.out.println("Booked: " + a);
         return a;
     }

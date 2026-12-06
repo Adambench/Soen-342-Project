@@ -5,6 +5,74 @@ Log in (blank to exit):
   ST1  Reception, ADMINISTRATIVE_STAFF
   ST2  System administrator, SYSTEM_ADMINISTRATOR
   A patient logs in with their patient id.
+User id: ST2
+
+--- System administrator (SYSTEM_ADMINISTRATOR) ---
+ 23  Add professional
+ 24  Update professional
+ 25  Add staff member
+ 26  Assign role
+ 27  View activity log
+ 28  Add medical service
+ 29  Add resource
+ 30  Remove resource
+ 31  Set the resources a service requires
+ 32  List professionals, services, locations, resources
+ 34  Add external physician
+  0  Log out
+Choice: 23
+[Add professional]
+First name: Marc
+Last name: Bouchard
+Title [Dr.]: 
+Professional information (licence number, languages...): Cardiologist, licence 12345
+  Specialties: Family Medicine, Primary Care, Cardiology, Dermatology, Orthopedics
+Specialties, separated by commas: Cardiology
+  L1 Clinique Centre-Ville
+  L2 Clinique Rosemont
+Location ids, separated by commas: L1
+Set the working hours now? (Y/N): N
+Added: HP1   Dr. Marc Bouchard                  Cardiology         at L1, slots: 0, Cardiologist, licence 12345
+
+--- System administrator (SYSTEM_ADMINISTRATOR) ---
+ 23  Add professional
+ 24  Update professional
+ 25  Add staff member
+ 26  Assign role
+ 27  View activity log
+ 28  Add medical service
+ 29  Add resource
+ 30  Remove resource
+ 31  Set the resources a service requires
+ 32  List professionals, services, locations, resources
+ 34  Add external physician
+  0  Log out
+Choice: 34
+[Add external physician]
+Name: Dr. Jeanne Roy
+Added: EP1 Dr. Jeanne Roy (external)
+
+--- System administrator (SYSTEM_ADMINISTRATOR) ---
+ 23  Add professional
+ 24  Update professional
+ 25  Add staff member
+ 26  Assign role
+ 27  View activity log
+ 28  Add medical service
+ 29  Add resource
+ 30  Remove resource
+ 31  Set the resources a service requires
+ 32  List professionals, services, locations, resources
+ 34  Add external physician
+  0  Log out
+Choice: 0
+
+Log in (blank to exit):
+  ST1  Reception, ADMINISTRATIVE_STAFF
+  ST2  System administrator, SYSTEM_ADMINISTRATOR
+  HP1  Dr. Marc Bouchard, HEALTHCARE_PROFESSIONAL
+  EP1  Dr. Jeanne Roy, EXTERNAL_PHYSICIAN
+  A patient logs in with their patient id.
 User id: ST1
 
 --- Reception (ADMINISTRATIVE_STAFF) ---
@@ -33,10 +101,83 @@ User id: ST1
   0  Log out
 Choice: 5
 [Import availabilities from CSV]
-CSV file to import [data/availabilities.csv]: 
-8 availabilities imported.
-  professionals created: Dr. Amélie Tremblay, Dr. Marc Bouchard, Nurse Practitioner Sophie Gagnon, Dr. Nadia Haddad, Dr. David Roy
+CSV file to import [data/availabilities.csv]: demo/clinic_schedule.csv
+4 availabilities imported.
+  professionals created: Dr. Amélie Tremblay, Dr. Karim Lefebvre
   specialties created: none
+
+--- Reception (ADMINISTRATIVE_STAFF) ---
+  1  Register patient
+  2  Search patient
+  3  Search availability
+  4  Make availability
+  5  Import availabilities from CSV
+  6  Export availabilities to CSV
+  7  Book appointment
+  8  List appointments
+  9  Confirm appointment
+ 10  Reschedule appointment
+ 11  Cancel appointment
+ 12  Register patient arrival
+ 13  Export appointments to iCalendar (.ics)
+ 14  Add patient to waiting list
+ 15  View waiting list
+ 16  Change waiting list priority
+ 17  Remove from waiting list
+ 18  Offer a free slot to the waiting list
+ 32  List professionals, services, locations, resources
+ 33  Close appointment
+ 35  Generate invoice
+ 36  Register payment
+  0  Log out
+Choice: 4
+[Make availability]
+  HP1   Dr. Marc Bouchard                  Cardiology         at L1, slots: 0, Cardiologist, licence 12345
+  HP2   Dr. Amélie Tremblay                Family Medicine    at L1, slots: 3
+  HP3   Dr. Karim Lefebvre                 Orthopedics        at L1, slots: 1
+Professional id: HP1
+  L1 Clinique Centre-Ville
+  L2 Clinique Rosemont
+Location id [L1]: 
+Start date (YYYY-MM-DD): 2026-11-05
+End date (YYYY-MM-DD): 2026-11-06
+Repeat: W = days of the week, M = monthly [W]: 
+Days of the week, e.g. MON,WED: THU,FRI
+Start time (HH:MM): 10:00
+End time (HH:MM): 11:00
+Slot length in minutes (blank = 30): 60
+2 availabilities created (every [THURSDAY, FRIDAY]).
+  first: AV5   2026-11-05 10:00-11:00  Dr. Marc Bouchard (Cardiology) at L1  [AVAILABLE]
+  last:  AV6   2026-11-06 10:00-11:00  Dr. Marc Bouchard (Cardiology) at L1  [AVAILABLE]
+
+--- Reception (ADMINISTRATIVE_STAFF) ---
+  1  Register patient
+  2  Search patient
+  3  Search availability
+  4  Make availability
+  5  Import availabilities from CSV
+  6  Export availabilities to CSV
+  7  Book appointment
+  8  List appointments
+  9  Confirm appointment
+ 10  Reschedule appointment
+ 11  Cancel appointment
+ 12  Register patient arrival
+ 13  Export appointments to iCalendar (.ics)
+ 14  Add patient to waiting list
+ 15  View waiting list
+ 16  Change waiting list priority
+ 17  Remove from waiting list
+ 18  Offer a free slot to the waiting list
+ 32  List professionals, services, locations, resources
+ 33  Close appointment
+ 35  Generate invoice
+ 36  Register payment
+  0  Log out
+Choice: 6
+[Export availabilities to CSV]
+CSV file to write [export/availabilities.csv]: 
+6 availabilities exported to export/availabilities.csv
 
 --- Reception (ADMINISTRATIVE_STAFF) ---
   1  Register patient
@@ -128,93 +269,14 @@ Registered: P2   Olivier Côté           born 1985-03-02  tel 514-555-0102  ins
  35  Generate invoice
  36  Register payment
   0  Log out
-Choice: 1
-[Register patient]
-First name: Claire
-Last name: Dubois
-Date of birth (YYYY-MM-DD): 1978-12-24
-Phone: 514-555-0103
-RAMQ number (blank if none): DUBC78622415
-Registered: P3   Claire Dubois          born 1978-12-24  tel 514-555-0103  ins. DUBC78622415 (RAMQ)
-
---- Reception (ADMINISTRATIVE_STAFF) ---
-  1  Register patient
-  2  Search patient
-  3  Search availability
-  4  Make availability
-  5  Import availabilities from CSV
-  6  Export availabilities to CSV
-  7  Book appointment
-  8  List appointments
-  9  Confirm appointment
- 10  Reschedule appointment
- 11  Cancel appointment
- 12  Register patient arrival
- 13  Export appointments to iCalendar (.ics)
- 14  Add patient to waiting list
- 15  View waiting list
- 16  Change waiting list priority
- 17  Remove from waiting list
- 18  Offer a free slot to the waiting list
- 32  List professionals, services, locations, resources
- 33  Close appointment
- 35  Generate invoice
- 36  Register payment
-  0  Log out
 Choice: 0
 
 Log in (blank to exit):
   ST1  Reception, ADMINISTRATIVE_STAFF
   ST2  System administrator, SYSTEM_ADMINISTRATOR
-  HP1  Dr. Amélie Tremblay, HEALTHCARE_PROFESSIONAL
-  HP2  Dr. Marc Bouchard, HEALTHCARE_PROFESSIONAL
-  HP3  Nurse Practitioner Sophie Gagnon, HEALTHCARE_PROFESSIONAL
-  HP4  Dr. Nadia Haddad, HEALTHCARE_PROFESSIONAL
-  HP5  Dr. David Roy, HEALTHCARE_PROFESSIONAL
-  A patient logs in with their patient id.
-User id: ST2
-
---- System administrator (SYSTEM_ADMINISTRATOR) ---
- 23  Add professional
- 24  Update professional
- 25  Add staff member
- 26  Assign role
- 27  View activity log
- 28  Add medical service
- 29  Add resource
- 30  Remove resource
- 31  Set the resources a service requires
- 32  List professionals, services, locations, resources
- 34  Add external physician
-  0  Log out
-Choice: 34
-[Add external physician]
-Name: Dr. Jeanne Roy
-Added: EP1 Dr. Jeanne Roy (external)
-
---- System administrator (SYSTEM_ADMINISTRATOR) ---
- 23  Add professional
- 24  Update professional
- 25  Add staff member
- 26  Assign role
- 27  View activity log
- 28  Add medical service
- 29  Add resource
- 30  Remove resource
- 31  Set the resources a service requires
- 32  List professionals, services, locations, resources
- 34  Add external physician
-  0  Log out
-Choice: 0
-
-Log in (blank to exit):
-  ST1  Reception, ADMINISTRATIVE_STAFF
-  ST2  System administrator, SYSTEM_ADMINISTRATOR
-  HP1  Dr. Amélie Tremblay, HEALTHCARE_PROFESSIONAL
-  HP2  Dr. Marc Bouchard, HEALTHCARE_PROFESSIONAL
-  HP3  Nurse Practitioner Sophie Gagnon, HEALTHCARE_PROFESSIONAL
-  HP4  Dr. Nadia Haddad, HEALTHCARE_PROFESSIONAL
-  HP5  Dr. David Roy, HEALTHCARE_PROFESSIONAL
+  HP1  Dr. Marc Bouchard, HEALTHCARE_PROFESSIONAL
+  HP2  Dr. Amélie Tremblay, HEALTHCARE_PROFESSIONAL
+  HP3  Dr. Karim Lefebvre, HEALTHCARE_PROFESSIONAL
   EP1  Dr. Jeanne Roy, EXTERNAL_PHYSICIAN
   A patient logs in with their patient id.
 User id: EP1
@@ -226,15 +288,15 @@ User id: EP1
   0  Log out
 Choice: 21
 [Issue referral]
-Patient id: P1
-Referral for P1   Émilie Lavoie          born 1990-05-01  tel 514-555-0101  ins. LAVE90550112 (RAMQ)
+Patient id: P2
+Referral for P2   Olivier Côté           born 1985-03-02  tel 514-555-0102  ins. none
 Give the requested specialty, the requested professional, or both.
   Specialties: Family Medicine, Primary Care, Cardiology, Dermatology, Orthopedics
-Requested specialty: Cardiology
+Requested specialty: Orthopedics
 Requested professional id: 
-Clinical reason: Chest pain on effort
-Priority [Routine]: Urgent
-Issued: R1: Cardiology, referred by Dr. Jeanne Roy, priority Urgent, OPEN, clinical reason: Chest pain on effort
+Clinical reason: Knee pain after a fall
+Priority [Routine]: 
+Issued: R1: Orthopedics, referred by Dr. Jeanne Roy, priority Routine, OPEN, clinical reason: Knee pain after a fall
 
 --- Dr. Jeanne Roy (EXTERNAL_PHYSICIAN) ---
  21  Issue referral
@@ -246,53 +308,87 @@ Choice: 0
 Log in (blank to exit):
   ST1  Reception, ADMINISTRATIVE_STAFF
   ST2  System administrator, SYSTEM_ADMINISTRATOR
-  HP1  Dr. Amélie Tremblay, HEALTHCARE_PROFESSIONAL
-  HP2  Dr. Marc Bouchard, HEALTHCARE_PROFESSIONAL
-  HP3  Nurse Practitioner Sophie Gagnon, HEALTHCARE_PROFESSIONAL
-  HP4  Dr. Nadia Haddad, HEALTHCARE_PROFESSIONAL
-  HP5  Dr. David Roy, HEALTHCARE_PROFESSIONAL
+  HP1  Dr. Marc Bouchard, HEALTHCARE_PROFESSIONAL
+  HP2  Dr. Amélie Tremblay, HEALTHCARE_PROFESSIONAL
+  HP3  Dr. Karim Lefebvre, HEALTHCARE_PROFESSIONAL
   EP1  Dr. Jeanne Roy, EXTERNAL_PHYSICIAN
   A patient logs in with their patient id.
-User id: HP1
+User id: P2
 
---- Dr. Amélie Tremblay (HEALTHCARE_PROFESSIONAL) ---
- 19  Conduct consultation
- 20  View clinical record
- 21  Issue referral
- 22  Update referral status
+--- Olivier Côté (PATIENT) ---
+  7  Book appointment
+ 10  Reschedule appointment
+ 11  Cancel appointment
  32  List professionals, services, locations, resources
- 33  Close appointment
   0  Log out
-Choice: 21
-[Issue referral]
-Patient id: P2
-Referral for P2   Olivier Côté           born 1985-03-02  tel 514-555-0102  ins. none
-Give the requested specialty, the requested professional, or both.
-  Specialties: Family Medicine, Primary Care, Cardiology, Dermatology, Orthopedics
-Requested specialty: Orthopedics
-Requested professional id: 
-Clinical reason: Knee pain
-Priority [Routine]: 
-Issued: R2: Orthopedics, referred by Dr. Amélie Tremblay, priority Routine, OPEN, clinical reason: Knee pain
+Choice: 7
+[Book appointment]
+  S1 General consultation (Family Medicine)
+  S2 Primary care assessment (Primary Care)
+  S3 Cardiology consultation (Cardiology, referral required, needs ECG machine, Assisting nurse)
+  S4 Dermatology consultation (Dermatology, referral required, not covered by RAMQ, needs Procedure room)
+  S5 Orthopedic evaluation (Orthopedics, referral required, needs X-ray room, Assisting nurse)
+Service id: S1
+  HP2   Dr. Amélie Tremblay                Family Medicine    at L1, slots: 3
+Professional id: HP2
+  L1 Clinique Centre-Ville
+  L2 Clinique Rosemont
+Location id [L1]: 
+First open slots:
+  AV1   2026-11-02 09:00-09:30  Dr. Amélie Tremblay (Family Medicine) at L1  [AVAILABLE]
+  AV2   2026-11-03 09:00-09:30  Dr. Amélie Tremblay (Family Medicine) at L1  [AVAILABLE]
+  AV3   2026-11-09 09:00-09:30  Dr. Amélie Tremblay (Family Medicine) at L1  [AVAILABLE]
+Date (YYYY-MM-DD): 2026-11-02
+Time (HH:MM): 09:00
+Slot held: AV1   2026-11-02 09:00-09:30  Dr. Amélie Tremblay (Family Medicine) at L1  [AVAILABLE]
+no referral required, booking may proceed
+Booked: A1: 2026-11-02 09:00-09:30, Olivier Côté with Dr. Amélie Tremblay at Clinique Centre-Ville, service General consultation, status BOOKED
 
---- Dr. Amélie Tremblay (HEALTHCARE_PROFESSIONAL) ---
- 19  Conduct consultation
- 20  View clinical record
- 21  Issue referral
- 22  Update referral status
+--- Olivier Côté (PATIENT) ---
+  7  Book appointment
+ 10  Reschedule appointment
+ 11  Cancel appointment
  32  List professionals, services, locations, resources
- 33  Close appointment
+  0  Log out
+Choice: 7
+[Book appointment]
+  S1 General consultation (Family Medicine)
+  S2 Primary care assessment (Primary Care)
+  S3 Cardiology consultation (Cardiology, referral required, needs ECG machine, Assisting nurse)
+  S4 Dermatology consultation (Dermatology, referral required, not covered by RAMQ, needs Procedure room)
+  S5 Orthopedic evaluation (Orthopedics, referral required, needs X-ray room, Assisting nurse)
+Service id: S5
+  HP3   Dr. Karim Lefebvre                 Orthopedics        at L1, slots: 1
+Professional id: HP3
+  L1 Clinique Centre-Ville
+  L2 Clinique Rosemont
+Location id [L1]: 
+First open slots:
+  AV4   2026-11-05 10:00-10:45  Dr. Karim Lefebvre (Orthopedics) at L1  [AVAILABLE]
+Date (YYYY-MM-DD): 2026-11-05
+Time (HH:MM): 10:00
+Slot held: AV4   2026-11-05 10:00-10:45  Dr. Karim Lefebvre (Orthopedics) at L1  [AVAILABLE]
+  R1: Orthopedics, referred by Dr. Jeanne Roy, priority Routine, OPEN, clinical reason: Knee pain after a fall
+Referral id [R1]: 
+referral linked to the appointment request
+The service requires: RES3 X-ray room (ROOM), RES4 Assisting nurse (ROLE)
+Resources reserved for 2026-11-05 10:00-10:45: X-ray room, Assisting nurse
+Booked: A2: 2026-11-05 10:00-10:45, Olivier Côté with Dr. Karim Lefebvre at Clinique Centre-Ville, service Orthopedic evaluation, referral R1, reserved X-ray room, Assisting nurse, status BOOKED
+
+--- Olivier Côté (PATIENT) ---
+  7  Book appointment
+ 10  Reschedule appointment
+ 11  Cancel appointment
+ 32  List professionals, services, locations, resources
   0  Log out
 Choice: 0
 
 Log in (blank to exit):
   ST1  Reception, ADMINISTRATIVE_STAFF
   ST2  System administrator, SYSTEM_ADMINISTRATOR
-  HP1  Dr. Amélie Tremblay, HEALTHCARE_PROFESSIONAL
-  HP2  Dr. Marc Bouchard, HEALTHCARE_PROFESSIONAL
-  HP3  Nurse Practitioner Sophie Gagnon, HEALTHCARE_PROFESSIONAL
-  HP4  Dr. Nadia Haddad, HEALTHCARE_PROFESSIONAL
-  HP5  Dr. David Roy, HEALTHCARE_PROFESSIONAL
+  HP1  Dr. Marc Bouchard, HEALTHCARE_PROFESSIONAL
+  HP2  Dr. Amélie Tremblay, HEALTHCARE_PROFESSIONAL
+  HP3  Dr. Karim Lefebvre, HEALTHCARE_PROFESSIONAL
   EP1  Dr. Jeanne Roy, EXTERNAL_PHYSICIAN
   A patient logs in with their patient id.
 User id: ST1
@@ -321,111 +417,30 @@ User id: ST1
  35  Generate invoice
  36  Register payment
   0  Log out
-Choice: 3
-[Search availability]
-Leave a criterion blank to ignore it.
-Professional id: 
-Specialty: Cardiology
-From date (YYYY-MM-DD): 
-To date (YYYY-MM-DD): 
-From time (HH:MM): 
-To time (HH:MM): 
-  AV3   2026-11-02 10:00-11:00  Dr. Marc Bouchard (Cardiology) at L1  [AVAILABLE]
-  AV8   2026-11-04 14:00-15:00  Dr. Marc Bouchard (Cardiology) at L1  [AVAILABLE]
-
---- Reception (ADMINISTRATIVE_STAFF) ---
-  1  Register patient
-  2  Search patient
-  3  Search availability
-  4  Make availability
-  5  Import availabilities from CSV
-  6  Export availabilities to CSV
-  7  Book appointment
-  8  List appointments
-  9  Confirm appointment
- 10  Reschedule appointment
- 11  Cancel appointment
- 12  Register patient arrival
- 13  Export appointments to iCalendar (.ics)
- 14  Add patient to waiting list
- 15  View waiting list
- 16  Change waiting list priority
- 17  Remove from waiting list
- 18  Offer a free slot to the waiting list
- 32  List professionals, services, locations, resources
- 33  Close appointment
- 35  Generate invoice
- 36  Register payment
-  0  Log out
-Choice: 4
-[Make availability]
-  HP1   Dr. Amélie Tremblay                Family Medicine    at L1, slots: 2
-  HP2   Dr. Marc Bouchard                  Cardiology         at L1, slots: 2
-  HP3   Nurse Practitioner Sophie Gagnon   Primary Care       at L1, slots: 1
-  HP4   Dr. Nadia Haddad                   Dermatology        at L1, slots: 2
-  HP5   Dr. David Roy                      Orthopedics        at L1, slots: 1
+Choice: 7
+[Book appointment]
+Patient id (blank = list the patients): 
+  P1   Émilie Lavoie          born 1990-05-01  tel 514-555-0101  ins. LAVE90550112 (RAMQ)
+  P2   Olivier Côté           born 1985-03-02  tel 514-555-0102  ins. none
+Patient id: P1
+  S1 General consultation (Family Medicine)
+  S2 Primary care assessment (Primary Care)
+  S3 Cardiology consultation (Cardiology, referral required, needs ECG machine, Assisting nurse)
+  S4 Dermatology consultation (Dermatology, referral required, not covered by RAMQ, needs Procedure room)
+  S5 Orthopedic evaluation (Orthopedics, referral required, needs X-ray room, Assisting nurse)
+Service id: S3
+  HP1   Dr. Marc Bouchard                  Cardiology         at L1, slots: 2, Cardiologist, licence 12345
 Professional id: HP1
   L1 Clinique Centre-Ville
   L2 Clinique Rosemont
-Location id [L1]: L1
-Start date (YYYY-MM-DD): 2026-11-01
-End date (YYYY-MM-DD): 2026-11-30
-Repeat: W = days of the week, M = monthly [W]: W
-Days of the week, e.g. MON,WED: MON
-Start time (HH:MM): 09:00
-End time (HH:MM): 12:00
-Slot length in minutes (blank = 30): 30
-28 availabilities created (every [MONDAY]), 2 skipped because they overlap existing slots.
-  skipped 2026-11-02 09:00-09:30
-  skipped 2026-11-02 09:30-10:00
-  first: AV9   2026-11-02 10:00-10:30  Dr. Amélie Tremblay (Family Medicine) at L1  [AVAILABLE]
-  last:  AV36  2026-11-30 11:30-12:00  Dr. Amélie Tremblay (Family Medicine) at L1  [AVAILABLE]
-
---- Reception (ADMINISTRATIVE_STAFF) ---
-  1  Register patient
-  2  Search patient
-  3  Search availability
-  4  Make availability
-  5  Import availabilities from CSV
-  6  Export availabilities to CSV
-  7  Book appointment
-  8  List appointments
-  9  Confirm appointment
- 10  Reschedule appointment
- 11  Cancel appointment
- 12  Register patient arrival
- 13  Export appointments to iCalendar (.ics)
- 14  Add patient to waiting list
- 15  View waiting list
- 16  Change waiting list priority
- 17  Remove from waiting list
- 18  Offer a free slot to the waiting list
- 32  List professionals, services, locations, resources
- 33  Close appointment
- 35  Generate invoice
- 36  Register payment
-  0  Log out
-Choice: 4
-[Make availability]
-  HP1   Dr. Amélie Tremblay                Family Medicine    at L1, slots: 30
-  HP2   Dr. Marc Bouchard                  Cardiology         at L1, slots: 2
-  HP3   Nurse Practitioner Sophie Gagnon   Primary Care       at L1, slots: 1
-  HP4   Dr. Nadia Haddad                   Dermatology        at L1, slots: 2
-  HP5   Dr. David Roy                      Orthopedics        at L1, slots: 1
-Professional id: HP5
-  L1 Clinique Centre-Ville
-  L2 Clinique Rosemont
-Location id [L1]: L1
-Start date (YYYY-MM-DD): 2026-11-02
-End date (YYYY-MM-DD): 2026-11-02
-Repeat: W = days of the week, M = monthly [W]: W
-Days of the week, e.g. MON,WED: MON
-Start time (HH:MM): 10:00
-End time (HH:MM): 11:00
-Slot length in minutes (blank = 30): 60
-1 availabilities created (every [MONDAY]).
-  first: AV37  2026-11-02 10:00-11:00  Dr. David Roy (Orthopedics) at L1  [AVAILABLE]
-  last:  AV37  2026-11-02 10:00-11:00  Dr. David Roy (Orthopedics) at L1  [AVAILABLE]
+Location id [L1]: 
+First open slots:
+  AV5   2026-11-05 10:00-11:00  Dr. Marc Bouchard (Cardiology) at L1  [AVAILABLE]
+  AV6   2026-11-06 10:00-11:00  Dr. Marc Bouchard (Cardiology) at L1  [AVAILABLE]
+Date (YYYY-MM-DD): 2026-11-05
+Time (HH:MM): 10:00
+Slot held: AV5   2026-11-05 10:00-11:00  Dr. Marc Bouchard (Cardiology) at L1  [AVAILABLE]
+Error: referral required, appointment cannot be booked
 
 --- Reception (ADMINISTRATIVE_STAFF) ---
   1  Register patient
@@ -453,76 +468,275 @@ Slot length in minutes (blank = 30): 60
   0  Log out
 Choice: 7
 [Book appointment]
-Patient id (blank to search): P1
+Patient id (blank = list the patients): 
+  P1   Émilie Lavoie          born 1990-05-01  tel 514-555-0101  ins. LAVE90550112 (RAMQ)
+  P2   Olivier Côté           born 1985-03-02  tel 514-555-0102  ins. none
+Patient id: P1
   S1 General consultation (Family Medicine)
   S2 Primary care assessment (Primary Care)
   S3 Cardiology consultation (Cardiology, referral required, needs ECG machine, Assisting nurse)
   S4 Dermatology consultation (Dermatology, referral required, not covered by RAMQ, needs Procedure room)
   S5 Orthopedic evaluation (Orthopedics, referral required, needs X-ray room, Assisting nurse)
-Service id: S3
-  HP2   Dr. Marc Bouchard                  Cardiology         at L1, slots: 2
+Service id: S1
+  HP2   Dr. Amélie Tremblay                Family Medicine    at L1, slots: 3
 Professional id: HP2
   L1 Clinique Centre-Ville
   L2 Clinique Rosemont
-Location id [L1]: L1
+Location id [L1]: 
 First open slots:
-  AV3   2026-11-02 10:00-11:00  Dr. Marc Bouchard (Cardiology) at L1  [AVAILABLE]
-  AV8   2026-11-04 14:00-15:00  Dr. Marc Bouchard (Cardiology) at L1  [AVAILABLE]
+  AV2   2026-11-03 09:00-09:30  Dr. Amélie Tremblay (Family Medicine) at L1  [AVAILABLE]
+  AV3   2026-11-09 09:00-09:30  Dr. Amélie Tremblay (Family Medicine) at L1  [AVAILABLE]
 Date (YYYY-MM-DD): 2026-11-02
-Time (HH:MM): 10:00
-Slot held: AV3   2026-11-02 10:00-11:00  Dr. Marc Bouchard (Cardiology) at L1  [AVAILABLE]
-  R1: Cardiology, referred by Dr. Jeanne Roy, priority Urgent, OPEN, clinical reason: Chest pain on effort
-Referral id [R1]: R1
-referral linked to the appointment request
-Booked: A1: 2026-11-02 10:00-11:00, Émilie Lavoie with Dr. Marc Bouchard at Clinique Centre-Ville, service Cardiology consultation, referral R1, reserved ECG machine, Assisting nurse, status BOOKED
-
---- Reception (ADMINISTRATIVE_STAFF) ---
-  1  Register patient
-  2  Search patient
-  3  Search availability
-  4  Make availability
-  5  Import availabilities from CSV
-  6  Export availabilities to CSV
-  7  Book appointment
-  8  List appointments
-  9  Confirm appointment
- 10  Reschedule appointment
- 11  Cancel appointment
- 12  Register patient arrival
- 13  Export appointments to iCalendar (.ics)
- 14  Add patient to waiting list
- 15  View waiting list
- 16  Change waiting list priority
- 17  Remove from waiting list
- 18  Offer a free slot to the waiting list
- 32  List professionals, services, locations, resources
- 33  Close appointment
- 35  Generate invoice
- 36  Register payment
-  0  Log out
-Choice: 7
-[Book appointment]
-Patient id (blank to search): P2
-  S1 General consultation (Family Medicine)
-  S2 Primary care assessment (Primary Care)
-  S3 Cardiology consultation (Cardiology, referral required, needs ECG machine, Assisting nurse)
-  S4 Dermatology consultation (Dermatology, referral required, not covered by RAMQ, needs Procedure room)
-  S5 Orthopedic evaluation (Orthopedics, referral required, needs X-ray room, Assisting nurse)
-Service id: S3
-  HP2   Dr. Marc Bouchard                  Cardiology         at L1, slots: 2
-Professional id: HP2
-  L1 Clinique Centre-Ville
-  L2 Clinique Rosemont
-Location id [L1]: L1
-First open slots:
-  AV8   2026-11-04 14:00-15:00  Dr. Marc Bouchard (Cardiology) at L1  [AVAILABLE]
-Date (YYYY-MM-DD): 2026-11-02
-Time (HH:MM): 10:00
+Time (HH:MM): 09:00
 Slot unavailable. Next available slots:
-  1. AV8   2026-11-04 14:00-15:00  Dr. Marc Bouchard (Cardiology) at L1  [AVAILABLE]
-Pick a number (blank to give up): 1
-Slot held: AV8   2026-11-04 14:00-15:00  Dr. Marc Bouchard (Cardiology) at L1  [AVAILABLE]
-Error: referral not valid for this service
+  1. AV2   2026-11-03 09:00-09:30  Dr. Amélie Tremblay (Family Medicine) at L1  [AVAILABLE]
+  2. AV3   2026-11-09 09:00-09:30  Dr. Amélie Tremblay (Family Medicine) at L1  [AVAILABLE]
+Pick a number (blank to give up): 
+Nothing changed.
+Place the patient on the waiting list? (Y/N): Y
+From date (YYYY-MM-DD): 2026-11-02
+To date (YYYY-MM-DD): 2026-11-02
+Added: 1. W1: Émilie Lavoie (tel 514-555-0101), Dr. Amélie Tremblay, 2026-11-02 to 2026-11-02, WAITING
+
+--- Reception (ADMINISTRATIVE_STAFF) ---
+  1  Register patient
+  2  Search patient
+  3  Search availability
+  4  Make availability
+  5  Import availabilities from CSV
+  6  Export availabilities to CSV
+  7  Book appointment
+  8  List appointments
+  9  Confirm appointment
+ 10  Reschedule appointment
+ 11  Cancel appointment
+ 12  Register patient arrival
+ 13  Export appointments to iCalendar (.ics)
+ 14  Add patient to waiting list
+ 15  View waiting list
+ 16  Change waiting list priority
+ 17  Remove from waiting list
+ 18  Offer a free slot to the waiting list
+ 32  List professionals, services, locations, resources
+ 33  Close appointment
+ 35  Generate invoice
+ 36  Register payment
+  0  Log out
+Choice: 11
+[Cancel appointment]
+Appointment id: A1
+Cancelled: A1: 2026-11-02 09:00-09:30, Olivier Côté with Dr. Amélie Tremblay at Clinique Centre-Ville, service General consultation, status CANCELLED
+Free slot: AV1   2026-11-02 09:00-09:30  Dr. Amélie Tremblay (Family Medicine) at L1  [AVAILABLE]
+Offer the slot to the next patient on the waiting list? (Y/N): Y
+W1: call Émilie Lavoie, tel 514-555-0101, about AV1   2026-11-02 09:00-09:30  Dr. Amélie Tremblay (Family Medicine) at L1  [AVAILABLE]
+Did the patient accept? (Y/N): Y
+accepted (P1, AV1)
+  S1 General consultation (Family Medicine)
+  S2 Primary care assessment (Primary Care)
+  S3 Cardiology consultation (Cardiology, referral required, needs ECG machine, Assisting nurse)
+  S4 Dermatology consultation (Dermatology, referral required, not covered by RAMQ, needs Procedure room)
+  S5 Orthopedic evaluation (Orthopedics, referral required, needs X-ray room, Assisting nurse)
+Service id: S1
+Slot held: AV1   2026-11-02 09:00-09:30  Dr. Amélie Tremblay (Family Medicine) at L1  [AVAILABLE]
+no referral required, booking may proceed
+Booked: A3: 2026-11-02 09:00-09:30, Émilie Lavoie with Dr. Amélie Tremblay at Clinique Centre-Ville, service General consultation, status BOOKED
+
+--- Reception (ADMINISTRATIVE_STAFF) ---
+  1  Register patient
+  2  Search patient
+  3  Search availability
+  4  Make availability
+  5  Import availabilities from CSV
+  6  Export availabilities to CSV
+  7  Book appointment
+  8  List appointments
+  9  Confirm appointment
+ 10  Reschedule appointment
+ 11  Cancel appointment
+ 12  Register patient arrival
+ 13  Export appointments to iCalendar (.ics)
+ 14  Add patient to waiting list
+ 15  View waiting list
+ 16  Change waiting list priority
+ 17  Remove from waiting list
+ 18  Offer a free slot to the waiting list
+ 32  List professionals, services, locations, resources
+ 33  Close appointment
+ 35  Generate invoice
+ 36  Register payment
+  0  Log out
+Choice: 9
+[Confirm appointment]
+Appointment id: A3
+Confirmed: A3: 2026-11-02 09:00-09:30, Émilie Lavoie with Dr. Amélie Tremblay at Clinique Centre-Ville, service General consultation, status CONFIRMED
+
+--- Reception (ADMINISTRATIVE_STAFF) ---
+  1  Register patient
+  2  Search patient
+  3  Search availability
+  4  Make availability
+  5  Import availabilities from CSV
+  6  Export availabilities to CSV
+  7  Book appointment
+  8  List appointments
+  9  Confirm appointment
+ 10  Reschedule appointment
+ 11  Cancel appointment
+ 12  Register patient arrival
+ 13  Export appointments to iCalendar (.ics)
+ 14  Add patient to waiting list
+ 15  View waiting list
+ 16  Change waiting list priority
+ 17  Remove from waiting list
+ 18  Offer a free slot to the waiting list
+ 32  List professionals, services, locations, resources
+ 33  Close appointment
+ 35  Generate invoice
+ 36  Register payment
+  0  Log out
+Choice: 12
+[Register patient arrival]
+Patient id (blank = list the patients): 
+  P1   Émilie Lavoie          born 1990-05-01  tel 514-555-0101  ins. LAVE90550112 (RAMQ)
+  P2   Olivier Côté           born 1985-03-02  tel 514-555-0102  ins. none
+Patient id: P1
+  A3: 2026-11-02 09:00-09:30, Émilie Lavoie with Dr. Amélie Tremblay at Clinique Centre-Ville, service General consultation, status CONFIRMED
+Arrival time, blank = now (HH:MM): 08:55
+Arrived: A3: 2026-11-02 09:00-09:30, Émilie Lavoie with Dr. Amélie Tremblay at Clinique Centre-Ville, service General consultation, status ARRIVED (arrived 08:55)
+
+--- Reception (ADMINISTRATIVE_STAFF) ---
+  1  Register patient
+  2  Search patient
+  3  Search availability
+  4  Make availability
+  5  Import availabilities from CSV
+  6  Export availabilities to CSV
+  7  Book appointment
+  8  List appointments
+  9  Confirm appointment
+ 10  Reschedule appointment
+ 11  Cancel appointment
+ 12  Register patient arrival
+ 13  Export appointments to iCalendar (.ics)
+ 14  Add patient to waiting list
+ 15  View waiting list
+ 16  Change waiting list priority
+ 17  Remove from waiting list
+ 18  Offer a free slot to the waiting list
+ 32  List professionals, services, locations, resources
+ 33  Close appointment
+ 35  Generate invoice
+ 36  Register payment
+  0  Log out
+Choice: 19
+[Conduct consultation]
+Error: access denied
+
+--- Reception (ADMINISTRATIVE_STAFF) ---
+  1  Register patient
+  2  Search patient
+  3  Search availability
+  4  Make availability
+  5  Import availabilities from CSV
+  6  Export availabilities to CSV
+  7  Book appointment
+  8  List appointments
+  9  Confirm appointment
+ 10  Reschedule appointment
+ 11  Cancel appointment
+ 12  Register patient arrival
+ 13  Export appointments to iCalendar (.ics)
+ 14  Add patient to waiting list
+ 15  View waiting list
+ 16  Change waiting list priority
+ 17  Remove from waiting list
+ 18  Offer a free slot to the waiting list
+ 32  List professionals, services, locations, resources
+ 33  Close appointment
+ 35  Generate invoice
+ 36  Register payment
+  0  Log out
+Choice: 0
+
+Log in (blank to exit):
+  ST1  Reception, ADMINISTRATIVE_STAFF
+  ST2  System administrator, SYSTEM_ADMINISTRATOR
+  HP1  Dr. Marc Bouchard, HEALTHCARE_PROFESSIONAL
+  HP2  Dr. Amélie Tremblay, HEALTHCARE_PROFESSIONAL
+  HP3  Dr. Karim Lefebvre, HEALTHCARE_PROFESSIONAL
+  EP1  Dr. Jeanne Roy, EXTERNAL_PHYSICIAN
+  A patient logs in with their patient id.
+User id: HP2
+
+--- Dr. Amélie Tremblay (HEALTHCARE_PROFESSIONAL) ---
+ 19  Conduct consultation
+ 20  View clinical record
+ 21  Issue referral
+ 22  Update referral status
+ 32  List professionals, services, locations, resources
+ 33  Close appointment
+  0  Log out
+Choice: 19
+[Conduct consultation]
+  A3: 2026-11-02 09:00-09:30, Émilie Lavoie with Dr. Amélie Tremblay at Clinique Centre-Ville, service General consultation, status ARRIVED (arrived 08:55)
+  A1: 2026-11-02 09:00-09:30, Olivier Côté with Dr. Amélie Tremblay at Clinique Centre-Ville, service General consultation, status CANCELLED
+Appointment id: A3
+Consultation C1 with P1   Émilie Lavoie          born 1990-05-01  tel 514-555-0101  ins. LAVE90550112 (RAMQ)
+Clinical record CR1 of Émilie Lavoie:
+  no consultation yet
+Observations: Chest pain when climbing stairs
+Diagnoses: Suspected angina
+Treatment recommendations: See a cardiologist
+Follow-up requirements: Review after the cardiology visit
+Clinical information saved.
+Issue a prescription? (Y/N): N
+Book a follow-up appointment? (Y/N): Y
+Follow-up date (YYYY-MM-DD): 2026-11-09
+Follow-up time (HH:MM): 09:00
+Booked: A4: 2026-11-09 09:00-09:30, Émilie Lavoie with Dr. Amélie Tremblay at Clinique Centre-Ville, service General consultation, status BOOKED
+Close and finalize the appointment? (Y/N): Y
+Additional notes: Bring your list of medications to the cardiology visit.
+Finalized: A3: 2026-11-02 09:00-09:30, Émilie Lavoie with Dr. Amélie Tremblay at Clinique Centre-Ville, service General consultation, status COMPLETED (arrived 08:55)
+
+--- Dr. Amélie Tremblay (HEALTHCARE_PROFESSIONAL) ---
+ 19  Conduct consultation
+ 20  View clinical record
+ 21  Issue referral
+ 22  Update referral status
+ 32  List professionals, services, locations, resources
+ 33  Close appointment
+  0  Log out
+Choice: 21
+[Issue referral]
+Patient id: P1
+Referral for P1   Émilie Lavoie          born 1990-05-01  tel 514-555-0101  ins. LAVE90550112 (RAMQ)
+Give the requested specialty, the requested professional, or both.
+  Specialties: Family Medicine, Primary Care, Cardiology, Dermatology, Orthopedics
+Requested specialty: Cardiology
+Requested professional id: 
+Clinical reason: Chest pain on effort
+Priority [Routine]: Urgent
+Issued: R2: Cardiology, referred by Dr. Amélie Tremblay, priority Urgent, OPEN, clinical reason: Chest pain on effort
+
+--- Dr. Amélie Tremblay (HEALTHCARE_PROFESSIONAL) ---
+ 19  Conduct consultation
+ 20  View clinical record
+ 21  Issue referral
+ 22  Update referral status
+ 32  List professionals, services, locations, resources
+ 33  Close appointment
+  0  Log out
+Choice: 0
+
+Log in (blank to exit):
+  ST1  Reception, ADMINISTRATIVE_STAFF
+  ST2  System administrator, SYSTEM_ADMINISTRATOR
+  HP1  Dr. Marc Bouchard, HEALTHCARE_PROFESSIONAL
+  HP2  Dr. Amélie Tremblay, HEALTHCARE_PROFESSIONAL
+  HP3  Dr. Karim Lefebvre, HEALTHCARE_PROFESSIONAL
+  EP1  Dr. Jeanne Roy, EXTERNAL_PHYSICIAN
+  A patient logs in with their patient id.
+User id: ST1
 
 --- Reception (ADMINISTRATIVE_STAFF) ---
   1  Register patient
@@ -550,27 +764,31 @@ Error: referral not valid for this service
   0  Log out
 Choice: 7
 [Book appointment]
-Patient id (blank to search): P2
+Patient id (blank = list the patients): 
+  P1   Émilie Lavoie          born 1990-05-01  tel 514-555-0101  ins. LAVE90550112 (RAMQ)
+  P2   Olivier Côté           born 1985-03-02  tel 514-555-0102  ins. none
+Patient id: P1
   S1 General consultation (Family Medicine)
   S2 Primary care assessment (Primary Care)
   S3 Cardiology consultation (Cardiology, referral required, needs ECG machine, Assisting nurse)
   S4 Dermatology consultation (Dermatology, referral required, not covered by RAMQ, needs Procedure room)
   S5 Orthopedic evaluation (Orthopedics, referral required, needs X-ray room, Assisting nurse)
-Service id: S5
-  HP5   Dr. David Roy                      Orthopedics        at L1, slots: 2
-Professional id: HP5
+Service id: S3
+  HP1   Dr. Marc Bouchard                  Cardiology         at L1, slots: 2, Cardiologist, licence 12345
+Professional id: HP1
   L1 Clinique Centre-Ville
   L2 Clinique Rosemont
-Location id [L1]: L1
+Location id [L1]: 
 First open slots:
-  AV7   2026-11-04 08:00-08:45  Dr. David Roy (Orthopedics) at L1  [AVAILABLE]
-  AV37  2026-11-02 10:00-11:00  Dr. David Roy (Orthopedics) at L1  [AVAILABLE]
-Date (YYYY-MM-DD): 2026-11-02
+  AV5   2026-11-05 10:00-11:00  Dr. Marc Bouchard (Cardiology) at L1  [AVAILABLE]
+  AV6   2026-11-06 10:00-11:00  Dr. Marc Bouchard (Cardiology) at L1  [AVAILABLE]
+Date (YYYY-MM-DD): 2026-11-05
 Time (HH:MM): 10:00
-Slot held: AV37  2026-11-02 10:00-11:00  Dr. David Roy (Orthopedics) at L1  [AVAILABLE]
-  R2: Orthopedics, referred by Dr. Amélie Tremblay, priority Routine, OPEN, clinical reason: Knee pain
-Referral id [R2]: R2
+Slot held: AV5   2026-11-05 10:00-11:00  Dr. Marc Bouchard (Cardiology) at L1  [AVAILABLE]
+  R2: Cardiology, referred by Dr. Amélie Tremblay, priority Urgent, OPEN, clinical reason: Chest pain on effort
+Referral id [R2]: 
 referral linked to the appointment request
+The service requires: RES1 ECG machine (EQUIPMENT), RES4 Assisting nurse (ROLE)
 Error: required resource unavailable (Assisting nurse)
 
 --- Reception (ADMINISTRATIVE_STAFF) ---
@@ -599,323 +817,33 @@ Error: required resource unavailable (Assisting nurse)
   0  Log out
 Choice: 7
 [Book appointment]
-Patient id (blank to search): P2
+Patient id (blank = list the patients): 
+  P1   Émilie Lavoie          born 1990-05-01  tel 514-555-0101  ins. LAVE90550112 (RAMQ)
+  P2   Olivier Côté           born 1985-03-02  tel 514-555-0102  ins. none
+Patient id: P1
   S1 General consultation (Family Medicine)
   S2 Primary care assessment (Primary Care)
   S3 Cardiology consultation (Cardiology, referral required, needs ECG machine, Assisting nurse)
   S4 Dermatology consultation (Dermatology, referral required, not covered by RAMQ, needs Procedure room)
   S5 Orthopedic evaluation (Orthopedics, referral required, needs X-ray room, Assisting nurse)
-Service id: S1
-  HP1   Dr. Amélie Tremblay                Family Medicine    at L1, slots: 30
+Service id: S3
+  HP1   Dr. Marc Bouchard                  Cardiology         at L1, slots: 2, Cardiologist, licence 12345
 Professional id: HP1
   L1 Clinique Centre-Ville
   L2 Clinique Rosemont
 Location id [L1]: 
 First open slots:
-  AV1   2026-11-02 09:00-09:30  Dr. Amélie Tremblay (Family Medicine) at L1  [AVAILABLE]
-  AV2   2026-11-02 09:30-10:00  Dr. Amélie Tremblay (Family Medicine) at L1  [AVAILABLE]
-  AV9   2026-11-02 10:00-10:30  Dr. Amélie Tremblay (Family Medicine) at L1  [AVAILABLE]
-  AV10  2026-11-02 10:30-11:00  Dr. Amélie Tremblay (Family Medicine) at L1  [AVAILABLE]
-  AV11  2026-11-02 11:00-11:30  Dr. Amélie Tremblay (Family Medicine) at L1  [AVAILABLE]
-Date (YYYY-MM-DD): 2026-11-02
-Time (HH:MM): 09:00
-Slot held: AV1   2026-11-02 09:00-09:30  Dr. Amélie Tremblay (Family Medicine) at L1  [AVAILABLE]
-no referral required, booking may proceed
-Booked: A3: 2026-11-02 09:00-09:30, Olivier Côté with Dr. Amélie Tremblay at Clinique Centre-Ville, service General consultation, status BOOKED
-
---- Reception (ADMINISTRATIVE_STAFF) ---
-  1  Register patient
-  2  Search patient
-  3  Search availability
-  4  Make availability
-  5  Import availabilities from CSV
-  6  Export availabilities to CSV
-  7  Book appointment
-  8  List appointments
-  9  Confirm appointment
- 10  Reschedule appointment
- 11  Cancel appointment
- 12  Register patient arrival
- 13  Export appointments to iCalendar (.ics)
- 14  Add patient to waiting list
- 15  View waiting list
- 16  Change waiting list priority
- 17  Remove from waiting list
- 18  Offer a free slot to the waiting list
- 32  List professionals, services, locations, resources
- 33  Close appointment
- 35  Generate invoice
- 36  Register payment
-  0  Log out
-Choice: 9
-[Confirm appointment]
-Appointment id: A1
-Confirmed: A1: 2026-11-02 10:00-11:00, Émilie Lavoie with Dr. Marc Bouchard at Clinique Centre-Ville, service Cardiology consultation, referral R1, reserved ECG machine, Assisting nurse, status CONFIRMED
-
---- Reception (ADMINISTRATIVE_STAFF) ---
-  1  Register patient
-  2  Search patient
-  3  Search availability
-  4  Make availability
-  5  Import availabilities from CSV
-  6  Export availabilities to CSV
-  7  Book appointment
-  8  List appointments
-  9  Confirm appointment
- 10  Reschedule appointment
- 11  Cancel appointment
- 12  Register patient arrival
- 13  Export appointments to iCalendar (.ics)
- 14  Add patient to waiting list
- 15  View waiting list
- 16  Change waiting list priority
- 17  Remove from waiting list
- 18  Offer a free slot to the waiting list
- 32  List professionals, services, locations, resources
- 33  Close appointment
- 35  Generate invoice
- 36  Register payment
-  0  Log out
-Choice: 7
-[Book appointment]
-Patient id (blank to search): P2
-  S1 General consultation (Family Medicine)
-  S2 Primary care assessment (Primary Care)
-  S3 Cardiology consultation (Cardiology, referral required, needs ECG machine, Assisting nurse)
-  S4 Dermatology consultation (Dermatology, referral required, not covered by RAMQ, needs Procedure room)
-  S5 Orthopedic evaluation (Orthopedics, referral required, needs X-ray room, Assisting nurse)
-Service id: S2
-  HP3   Nurse Practitioner Sophie Gagnon   Primary Care       at L1, slots: 1
-Professional id: HP3
-  L1 Clinique Centre-Ville
-  L2 Clinique Rosemont
-Location id [L1]: 
-First open slots:
-  AV4   2026-11-02 11:00-11:30  Nurse Practitioner Sophie Gagnon (Primary Care) at L1  [AVAILABLE]
-Date (YYYY-MM-DD): 2026-11-02
-Time (HH:MM): 11:00
-Slot held: AV4   2026-11-02 11:00-11:30  Nurse Practitioner Sophie Gagnon (Primary Care) at L1  [AVAILABLE]
-no referral required, booking may proceed
-Booked: A4: 2026-11-02 11:00-11:30, Olivier Côté with Nurse Practitioner Sophie Gagnon at Clinique Centre-Ville, service Primary care assessment, status BOOKED
-
---- Reception (ADMINISTRATIVE_STAFF) ---
-  1  Register patient
-  2  Search patient
-  3  Search availability
-  4  Make availability
-  5  Import availabilities from CSV
-  6  Export availabilities to CSV
-  7  Book appointment
-  8  List appointments
-  9  Confirm appointment
- 10  Reschedule appointment
- 11  Cancel appointment
- 12  Register patient arrival
- 13  Export appointments to iCalendar (.ics)
- 14  Add patient to waiting list
- 15  View waiting list
- 16  Change waiting list priority
- 17  Remove from waiting list
- 18  Offer a free slot to the waiting list
- 32  List professionals, services, locations, resources
- 33  Close appointment
- 35  Generate invoice
- 36  Register payment
-  0  Log out
-Choice: 14
-[Add patient to waiting list]
-Patient id (blank to search): P3
-Give at least one of: professional, specialty, date range.
-Professional id: HP3
-Specialty: 
-From date (YYYY-MM-DD): 
-To date (YYYY-MM-DD): 
-Added: 1. W1: Claire Dubois (tel 514-555-0103), Nurse Practitioner Sophie Gagnon, any date to any date, WAITING
-
---- Reception (ADMINISTRATIVE_STAFF) ---
-  1  Register patient
-  2  Search patient
-  3  Search availability
-  4  Make availability
-  5  Import availabilities from CSV
-  6  Export availabilities to CSV
-  7  Book appointment
-  8  List appointments
-  9  Confirm appointment
- 10  Reschedule appointment
- 11  Cancel appointment
- 12  Register patient arrival
- 13  Export appointments to iCalendar (.ics)
- 14  Add patient to waiting list
- 15  View waiting list
- 16  Change waiting list priority
- 17  Remove from waiting list
- 18  Offer a free slot to the waiting list
- 32  List professionals, services, locations, resources
- 33  Close appointment
- 35  Generate invoice
- 36  Register payment
-  0  Log out
-Choice: 14
-[Add patient to waiting list]
-Patient id (blank to search): P1
-Give at least one of: professional, specialty, date range.
-Professional id: 
-Specialty: Primary Care
-From date (YYYY-MM-DD): 
-To date (YYYY-MM-DD): 
-Added: 2. W2: Émilie Lavoie (tel 514-555-0101), any professional, Primary Care, any date to any date, WAITING
-
---- Reception (ADMINISTRATIVE_STAFF) ---
-  1  Register patient
-  2  Search patient
-  3  Search availability
-  4  Make availability
-  5  Import availabilities from CSV
-  6  Export availabilities to CSV
-  7  Book appointment
-  8  List appointments
-  9  Confirm appointment
- 10  Reschedule appointment
- 11  Cancel appointment
- 12  Register patient arrival
- 13  Export appointments to iCalendar (.ics)
- 14  Add patient to waiting list
- 15  View waiting list
- 16  Change waiting list priority
- 17  Remove from waiting list
- 18  Offer a free slot to the waiting list
- 32  List professionals, services, locations, resources
- 33  Close appointment
- 35  Generate invoice
- 36  Register payment
-  0  Log out
-Choice: 16
-[Change waiting list priority]
-  1. W1: Claire Dubois (tel 514-555-0103), Nurse Practitioner Sophie Gagnon, any date to any date, WAITING
-  2. W2: Émilie Lavoie (tel 514-555-0101), any professional, Primary Care, any date to any date, WAITING
-Waitlist entry id: W2
-New priority, 1 = first: 1
-entry updated, list reordered
-  1. W2: Émilie Lavoie (tel 514-555-0101), any professional, Primary Care, any date to any date, WAITING
-  2. W1: Claire Dubois (tel 514-555-0103), Nurse Practitioner Sophie Gagnon, any date to any date, WAITING
-
---- Reception (ADMINISTRATIVE_STAFF) ---
-  1  Register patient
-  2  Search patient
-  3  Search availability
-  4  Make availability
-  5  Import availabilities from CSV
-  6  Export availabilities to CSV
-  7  Book appointment
-  8  List appointments
-  9  Confirm appointment
- 10  Reschedule appointment
- 11  Cancel appointment
- 12  Register patient arrival
- 13  Export appointments to iCalendar (.ics)
- 14  Add patient to waiting list
- 15  View waiting list
- 16  Change waiting list priority
- 17  Remove from waiting list
- 18  Offer a free slot to the waiting list
- 32  List professionals, services, locations, resources
- 33  Close appointment
- 35  Generate invoice
- 36  Register payment
-  0  Log out
-Choice: 11
-[Cancel appointment]
-Appointment id: A4
-Cancelled: A4: 2026-11-02 11:00-11:30, Olivier Côté with Nurse Practitioner Sophie Gagnon at Clinique Centre-Ville, service Primary care assessment, status CANCELLED
-Free slot: AV4   2026-11-02 11:00-11:30  Nurse Practitioner Sophie Gagnon (Primary Care) at L1  [AVAILABLE]
-Offer the slot to the next patient on the waiting list? (Y/N): Y
-W2: call Émilie Lavoie, tel 514-555-0101, about AV4   2026-11-02 11:00-11:30  Nurse Practitioner Sophie Gagnon (Primary Care) at L1  [AVAILABLE]
-Did the patient accept? (Y/N): N
-Remove the patient from the waiting list? (Y/N): N
-Offer the slot to the next patient on the waiting list? (Y/N): Y
-W1: call Claire Dubois, tel 514-555-0103, about AV4   2026-11-02 11:00-11:30  Nurse Practitioner Sophie Gagnon (Primary Care) at L1  [AVAILABLE]
-Did the patient accept? (Y/N): Y
-accepted (P3, AV4)
-  S1 General consultation (Family Medicine)
-  S2 Primary care assessment (Primary Care)
-  S3 Cardiology consultation (Cardiology, referral required, needs ECG machine, Assisting nurse)
-  S4 Dermatology consultation (Dermatology, referral required, not covered by RAMQ, needs Procedure room)
-  S5 Orthopedic evaluation (Orthopedics, referral required, needs X-ray room, Assisting nurse)
-Service id: S2
-Slot held: AV4   2026-11-02 11:00-11:30  Nurse Practitioner Sophie Gagnon (Primary Care) at L1  [AVAILABLE]
-no referral required, booking may proceed
-Booked: A5: 2026-11-02 11:00-11:30, Claire Dubois with Nurse Practitioner Sophie Gagnon at Clinique Centre-Ville, service Primary care assessment, status BOOKED
-
---- Reception (ADMINISTRATIVE_STAFF) ---
-  1  Register patient
-  2  Search patient
-  3  Search availability
-  4  Make availability
-  5  Import availabilities from CSV
-  6  Export availabilities to CSV
-  7  Book appointment
-  8  List appointments
-  9  Confirm appointment
- 10  Reschedule appointment
- 11  Cancel appointment
- 12  Register patient arrival
- 13  Export appointments to iCalendar (.ics)
- 14  Add patient to waiting list
- 15  View waiting list
- 16  Change waiting list priority
- 17  Remove from waiting list
- 18  Offer a free slot to the waiting list
- 32  List professionals, services, locations, resources
- 33  Close appointment
- 35  Generate invoice
- 36  Register payment
-  0  Log out
-Choice: 10
-[Reschedule appointment]
-Appointment id: A3
-New date (YYYY-MM-DD): 2026-11-09
-New time (HH:MM): 09:00
-Rescheduled: A3: 2026-11-09 09:00-09:30, Olivier Côté with Dr. Amélie Tremblay at Clinique Centre-Ville, service General consultation, status BOOKED
-Free slot: AV1   2026-11-02 09:00-09:30  Dr. Amélie Tremblay (Family Medicine) at L1  [AVAILABLE]
-Offer the slot to the next patient on the waiting list? (Y/N): Y
-Error: no eligible patient
-
---- Reception (ADMINISTRATIVE_STAFF) ---
-  1  Register patient
-  2  Search patient
-  3  Search availability
-  4  Make availability
-  5  Import availabilities from CSV
-  6  Export availabilities to CSV
-  7  Book appointment
-  8  List appointments
-  9  Confirm appointment
- 10  Reschedule appointment
- 11  Cancel appointment
- 12  Register patient arrival
- 13  Export appointments to iCalendar (.ics)
- 14  Add patient to waiting list
- 15  View waiting list
- 16  Change waiting list priority
- 17  Remove from waiting list
- 18  Offer a free slot to the waiting list
- 32  List professionals, services, locations, resources
- 33  Close appointment
- 35  Generate invoice
- 36  Register payment
-  0  Log out
-Choice: 8
-[List appointments]
-Leave a criterion blank to ignore it.
-Patient id: 
-Professional id: 
-From date (YYYY-MM-DD): 
-To date (YYYY-MM-DD): 
-  A1: 2026-11-02 10:00-11:00, Émilie Lavoie with Dr. Marc Bouchard at Clinique Centre-Ville, service Cardiology consultation, referral R1, reserved ECG machine, Assisting nurse, status CONFIRMED
-  A4: 2026-11-02 11:00-11:30, Olivier Côté with Nurse Practitioner Sophie Gagnon at Clinique Centre-Ville, service Primary care assessment, status CANCELLED
-  A5: 2026-11-02 11:00-11:30, Claire Dubois with Nurse Practitioner Sophie Gagnon at Clinique Centre-Ville, service Primary care assessment, status BOOKED
-  A3: 2026-11-09 09:00-09:30, Olivier Côté with Dr. Amélie Tremblay at Clinique Centre-Ville, service General consultation, status BOOKED
+  AV5   2026-11-05 10:00-11:00  Dr. Marc Bouchard (Cardiology) at L1  [AVAILABLE]
+  AV6   2026-11-06 10:00-11:00  Dr. Marc Bouchard (Cardiology) at L1  [AVAILABLE]
+Date (YYYY-MM-DD): 2026-11-06
+Time (HH:MM): 10:00
+Slot held: AV6   2026-11-06 10:00-11:00  Dr. Marc Bouchard (Cardiology) at L1  [AVAILABLE]
+  R2: Cardiology, referred by Dr. Amélie Tremblay, priority Urgent, OPEN, clinical reason: Chest pain on effort
+Referral id [R2]: 
+referral linked to the appointment request
+The service requires: RES1 ECG machine (EQUIPMENT), RES4 Assisting nurse (ROLE)
+Resources reserved for 2026-11-06 10:00-11:00: ECG machine, Assisting nurse
+Booked: A5: 2026-11-06 10:00-11:00, Émilie Lavoie with Dr. Marc Bouchard at Clinique Centre-Ville, service Cardiology consultation, referral R2, reserved ECG machine, Assisting nurse, status BOOKED
 
 --- Reception (ADMINISTRATIVE_STAFF) ---
   1  Register patient
@@ -948,130 +876,7 @@ Export appointments of: 1
 Professional id: HP2
 Start date, blank = today (YYYY-MM-DD): 
 File to write [export/hp2.ics]: 
-1 appointments exported to export/hp2.ics
-
---- Reception (ADMINISTRATIVE_STAFF) ---
-  1  Register patient
-  2  Search patient
-  3  Search availability
-  4  Make availability
-  5  Import availabilities from CSV
-  6  Export availabilities to CSV
-  7  Book appointment
-  8  List appointments
-  9  Confirm appointment
- 10  Reschedule appointment
- 11  Cancel appointment
- 12  Register patient arrival
- 13  Export appointments to iCalendar (.ics)
- 14  Add patient to waiting list
- 15  View waiting list
- 16  Change waiting list priority
- 17  Remove from waiting list
- 18  Offer a free slot to the waiting list
- 32  List professionals, services, locations, resources
- 33  Close appointment
- 35  Generate invoice
- 36  Register payment
-  0  Log out
-Choice: 13
-[Export appointments to iCalendar (.ics)]
-  1. A professional   2. A patient   3. A type of referral
-Export appointments of: 2
-Patient id (blank to search): P1
-Start date, blank = today (YYYY-MM-DD): 
-File to write [export/p1.ics]: 
-1 appointments exported to export/p1.ics
-
---- Reception (ADMINISTRATIVE_STAFF) ---
-  1  Register patient
-  2  Search patient
-  3  Search availability
-  4  Make availability
-  5  Import availabilities from CSV
-  6  Export availabilities to CSV
-  7  Book appointment
-  8  List appointments
-  9  Confirm appointment
- 10  Reschedule appointment
- 11  Cancel appointment
- 12  Register patient arrival
- 13  Export appointments to iCalendar (.ics)
- 14  Add patient to waiting list
- 15  View waiting list
- 16  Change waiting list priority
- 17  Remove from waiting list
- 18  Offer a free slot to the waiting list
- 32  List professionals, services, locations, resources
- 33  Close appointment
- 35  Generate invoice
- 36  Register payment
-  0  Log out
-Choice: 13
-[Export appointments to iCalendar (.ics)]
-  1. A professional   2. A patient   3. A type of referral
-Export appointments of: 3
-Specialty the referral requests (blank = all referrals): Cardiology
-Start date, blank = today (YYYY-MM-DD): 
-File to write [export/cardiology.ics]: 
-1 appointments exported to export/cardiology.ics
-
---- Reception (ADMINISTRATIVE_STAFF) ---
-  1  Register patient
-  2  Search patient
-  3  Search availability
-  4  Make availability
-  5  Import availabilities from CSV
-  6  Export availabilities to CSV
-  7  Book appointment
-  8  List appointments
-  9  Confirm appointment
- 10  Reschedule appointment
- 11  Cancel appointment
- 12  Register patient arrival
- 13  Export appointments to iCalendar (.ics)
- 14  Add patient to waiting list
- 15  View waiting list
- 16  Change waiting list priority
- 17  Remove from waiting list
- 18  Offer a free slot to the waiting list
- 32  List professionals, services, locations, resources
- 33  Close appointment
- 35  Generate invoice
- 36  Register payment
-  0  Log out
-Choice: 6
-[Export availabilities to CSV]
-CSV file to write [export/availabilities.csv]: 
-37 availabilities exported to export/availabilities.csv
-
---- Reception (ADMINISTRATIVE_STAFF) ---
-  1  Register patient
-  2  Search patient
-  3  Search availability
-  4  Make availability
-  5  Import availabilities from CSV
-  6  Export availabilities to CSV
-  7  Book appointment
-  8  List appointments
-  9  Confirm appointment
- 10  Reschedule appointment
- 11  Cancel appointment
- 12  Register patient arrival
- 13  Export appointments to iCalendar (.ics)
- 14  Add patient to waiting list
- 15  View waiting list
- 16  Change waiting list priority
- 17  Remove from waiting list
- 18  Offer a free slot to the waiting list
- 32  List professionals, services, locations, resources
- 33  Close appointment
- 35  Generate invoice
- 36  Register payment
-  0  Log out
-Choice: 19
-[Conduct consultation]
-Error: access denied
+2 appointments exported to export/hp2.ics
 
 --- Reception (ADMINISTRATIVE_STAFF) ---
   1  Register patient
@@ -1102,11 +907,9 @@ Choice: 0
 Log in (blank to exit):
   ST1  Reception, ADMINISTRATIVE_STAFF
   ST2  System administrator, SYSTEM_ADMINISTRATOR
-  HP1  Dr. Amélie Tremblay, HEALTHCARE_PROFESSIONAL
-  HP2  Dr. Marc Bouchard, HEALTHCARE_PROFESSIONAL
-  HP3  Nurse Practitioner Sophie Gagnon, HEALTHCARE_PROFESSIONAL
-  HP4  Dr. Nadia Haddad, HEALTHCARE_PROFESSIONAL
-  HP5  Dr. David Roy, HEALTHCARE_PROFESSIONAL
+  HP1  Dr. Marc Bouchard, HEALTHCARE_PROFESSIONAL
+  HP2  Dr. Amélie Tremblay, HEALTHCARE_PROFESSIONAL
+  HP3  Dr. Karim Lefebvre, HEALTHCARE_PROFESSIONAL
   EP1  Dr. Jeanne Roy, EXTERNAL_PHYSICIAN
   A patient logs in with their patient id.
 User id: 
@@ -1118,233 +921,12 @@ Bye.
 Log in (blank to exit):
   ST1  Reception, ADMINISTRATIVE_STAFF
   ST2  System administrator, SYSTEM_ADMINISTRATOR
-  HP1  Dr. Amélie Tremblay, HEALTHCARE_PROFESSIONAL
-  HP2  Dr. Marc Bouchard, HEALTHCARE_PROFESSIONAL
-  HP3  Nurse Practitioner Sophie Gagnon, HEALTHCARE_PROFESSIONAL
-  HP4  Dr. Nadia Haddad, HEALTHCARE_PROFESSIONAL
-  HP5  Dr. David Roy, HEALTHCARE_PROFESSIONAL
-  EP1  Dr. Jeanne Roy, EXTERNAL_PHYSICIAN
-  A patient logs in with their patient id.
-User id: ST1
-
---- Reception (ADMINISTRATIVE_STAFF) ---
-  1  Register patient
-  2  Search patient
-  3  Search availability
-  4  Make availability
-  5  Import availabilities from CSV
-  6  Export availabilities to CSV
-  7  Book appointment
-  8  List appointments
-  9  Confirm appointment
- 10  Reschedule appointment
- 11  Cancel appointment
- 12  Register patient arrival
- 13  Export appointments to iCalendar (.ics)
- 14  Add patient to waiting list
- 15  View waiting list
- 16  Change waiting list priority
- 17  Remove from waiting list
- 18  Offer a free slot to the waiting list
- 32  List professionals, services, locations, resources
- 33  Close appointment
- 35  Generate invoice
- 36  Register payment
-  0  Log out
-Choice: 12
-[Register patient arrival]
-Patient id (blank to search): P1
-  A1: 2026-11-02 10:00-11:00, Émilie Lavoie with Dr. Marc Bouchard at Clinique Centre-Ville, service Cardiology consultation, referral R1, reserved ECG machine, Assisting nurse, status CONFIRMED
-Arrival time, blank = now (HH:MM): 09:55
-Arrived: A1: 2026-11-02 10:00-11:00, Émilie Lavoie with Dr. Marc Bouchard at Clinique Centre-Ville, service Cardiology consultation, referral R1, reserved ECG machine, Assisting nurse, status ARRIVED (arrived 09:55)
-
---- Reception (ADMINISTRATIVE_STAFF) ---
-  1  Register patient
-  2  Search patient
-  3  Search availability
-  4  Make availability
-  5  Import availabilities from CSV
-  6  Export availabilities to CSV
-  7  Book appointment
-  8  List appointments
-  9  Confirm appointment
- 10  Reschedule appointment
- 11  Cancel appointment
- 12  Register patient arrival
- 13  Export appointments to iCalendar (.ics)
- 14  Add patient to waiting list
- 15  View waiting list
- 16  Change waiting list priority
- 17  Remove from waiting list
- 18  Offer a free slot to the waiting list
- 32  List professionals, services, locations, resources
- 33  Close appointment
- 35  Generate invoice
- 36  Register payment
-  0  Log out
-Choice: 0
-
-Log in (blank to exit):
-  ST1  Reception, ADMINISTRATIVE_STAFF
-  ST2  System administrator, SYSTEM_ADMINISTRATOR
-  HP1  Dr. Amélie Tremblay, HEALTHCARE_PROFESSIONAL
-  HP2  Dr. Marc Bouchard, HEALTHCARE_PROFESSIONAL
-  HP3  Nurse Practitioner Sophie Gagnon, HEALTHCARE_PROFESSIONAL
-  HP4  Dr. Nadia Haddad, HEALTHCARE_PROFESSIONAL
-  HP5  Dr. David Roy, HEALTHCARE_PROFESSIONAL
-  EP1  Dr. Jeanne Roy, EXTERNAL_PHYSICIAN
-  A patient logs in with their patient id.
-User id: HP2
-
---- Dr. Marc Bouchard (HEALTHCARE_PROFESSIONAL) ---
- 19  Conduct consultation
- 20  View clinical record
- 21  Issue referral
- 22  Update referral status
- 32  List professionals, services, locations, resources
- 33  Close appointment
-  0  Log out
-Choice: 19
-[Conduct consultation]
-  A1: 2026-11-02 10:00-11:00, Émilie Lavoie with Dr. Marc Bouchard at Clinique Centre-Ville, service Cardiology consultation, referral R1, reserved ECG machine, Assisting nurse, status ARRIVED (arrived 09:55)
-Appointment id: A1
-Consultation C1 with P1   Émilie Lavoie          born 1990-05-01  tel 514-555-0101  ins. LAVE90550112 (RAMQ)
-Clinical record CR1 of Émilie Lavoie:
-  no consultation yet
-  referral R1: Cardiology, referred by Dr. Jeanne Roy, priority Urgent, OPEN, reason: Chest pain on effort
-Observations: Palpitations, normal ECG
-Diagnoses: Mild arrhythmia
-Treatment recommendations: Reduce caffeine
-Follow-up requirements: Control in two days
-Clinical information saved.
-Issue a prescription? (Y/N): Y
-Prescription for P1   Émilie Lavoie          born 1990-05-01  tel 514-555-0101  ins. LAVE90550112 (RAMQ)
-  consultation C1 on 2026-11-02 with Dr. Marc Bouchard: observations "Palpitations, normal ECG", diagnoses "Mild arrhythmia", treatment "Reduce caffeine", follow-up "Control in two days"
-  MED1: Acetaminophen
-  MED2: Ibuprofen
-  MED3: Amoxicillin
-  MED4: Atorvastatin
-  MED5: Metformin
-  MED6: Salbutamol
-Medication id (blank = done): MED4
-Dosage: 10 mg
-Frequency: once a day
-Duration: 90 days
-medication added
-Medication id (blank = done): 
-Prescription issued: RX1 of 2026-11-02: Atorvastatin, 10 mg, once a day, 90 days
-Book a follow-up appointment? (Y/N): Y
-Follow-up date (YYYY-MM-DD): 2026-11-04
-Follow-up time (HH:MM): 14:00
-Booked: A6: 2026-11-04 14:00-15:00, Émilie Lavoie with Dr. Marc Bouchard at Clinique Centre-Ville, service Cardiology consultation, referral R1, reserved ECG machine, Assisting nurse, status BOOKED
-Close and finalize the appointment? (Y/N): Y
-Additional notes: Call the clinic if the palpitations return.
-Finalized: A1: 2026-11-02 10:00-11:00, Émilie Lavoie with Dr. Marc Bouchard at Clinique Centre-Ville, service Cardiology consultation, referral R1, reserved ECG machine, Assisting nurse, status COMPLETED (arrived 09:55)
-
---- Dr. Marc Bouchard (HEALTHCARE_PROFESSIONAL) ---
- 19  Conduct consultation
- 20  View clinical record
- 21  Issue referral
- 22  Update referral status
- 32  List professionals, services, locations, resources
- 33  Close appointment
-  0  Log out
-Choice: 20
-[View clinical record]
-Patient id: P1
-Clinical record CR1 of Émilie Lavoie:
-  C1 on 2026-11-02 with Dr. Marc Bouchard: observations "Palpitations, normal ECG", diagnoses "Mild arrhythmia", treatment "Reduce caffeine", follow-up "Control in two days", follow-up appointment A6, notes "Call the clinic if the palpitations return.", prescriptions [RX1 of 2026-11-02: Atorvastatin, 10 mg, once a day, 90 days]
-  referral R1: Cardiology, referred by Dr. Jeanne Roy, priority Urgent, OPEN, reason: Chest pain on effort
-
---- Dr. Marc Bouchard (HEALTHCARE_PROFESSIONAL) ---
- 19  Conduct consultation
- 20  View clinical record
- 21  Issue referral
- 22  Update referral status
- 32  List professionals, services, locations, resources
- 33  Close appointment
-  0  Log out
-Choice: 22
-[Update referral status]
-Referral id: R1
-  1. OPEN
-  2. CLOSED
-  3. CANCELLED
-New status (number): 2
-Updated: R1: Cardiology, referred by Dr. Jeanne Roy, priority Urgent, CLOSED
-
---- Dr. Marc Bouchard (HEALTHCARE_PROFESSIONAL) ---
- 19  Conduct consultation
- 20  View clinical record
- 21  Issue referral
- 22  Update referral status
- 32  List professionals, services, locations, resources
- 33  Close appointment
-  0  Log out
-Choice: 0
-
-Log in (blank to exit):
-  ST1  Reception, ADMINISTRATIVE_STAFF
-  ST2  System administrator, SYSTEM_ADMINISTRATOR
-  HP1  Dr. Amélie Tremblay, HEALTHCARE_PROFESSIONAL
-  HP2  Dr. Marc Bouchard, HEALTHCARE_PROFESSIONAL
-  HP3  Nurse Practitioner Sophie Gagnon, HEALTHCARE_PROFESSIONAL
-  HP4  Dr. Nadia Haddad, HEALTHCARE_PROFESSIONAL
-  HP5  Dr. David Roy, HEALTHCARE_PROFESSIONAL
+  HP1  Dr. Marc Bouchard, HEALTHCARE_PROFESSIONAL
+  HP2  Dr. Amélie Tremblay, HEALTHCARE_PROFESSIONAL
+  HP3  Dr. Karim Lefebvre, HEALTHCARE_PROFESSIONAL
   EP1  Dr. Jeanne Roy, EXTERNAL_PHYSICIAN
   A patient logs in with their patient id.
 User id: ST2
-
---- System administrator (SYSTEM_ADMINISTRATOR) ---
- 23  Add professional
- 24  Update professional
- 25  Add staff member
- 26  Assign role
- 27  View activity log
- 28  Add medical service
- 29  Add resource
- 30  Remove resource
- 31  Set the resources a service requires
- 32  List professionals, services, locations, resources
- 34  Add external physician
-  0  Log out
-Choice: 29
-[Add resource]
-Resource name: Ultrasound machine
-  1. ROOM
-  2. EQUIPMENT
-  3. ROLE
-Type (number): 2
-Added: RES5 Ultrasound machine (EQUIPMENT)
-
---- System administrator (SYSTEM_ADMINISTRATOR) ---
- 23  Add professional
- 24  Update professional
- 25  Add staff member
- 26  Assign role
- 27  View activity log
- 28  Add medical service
- 29  Add resource
- 30  Remove resource
- 31  Set the resources a service requires
- 32  List professionals, services, locations, resources
- 34  Add external physician
-  0  Log out
-Choice: 31
-[Set the resources a service requires]
-  S1 General consultation (Family Medicine)
-  S2 Primary care assessment (Primary Care)
-  S3 Cardiology consultation (Cardiology, referral required, needs ECG machine, Assisting nurse)
-  S4 Dermatology consultation (Dermatology, referral required, not covered by RAMQ, needs Procedure room)
-  S5 Orthopedic evaluation (Orthopedics, referral required, needs X-ray room, Assisting nurse)
-Service id: S3
-  RES1 ECG machine (EQUIPMENT)
-  RES2 Procedure room (ROOM)
-  RES3 X-ray room (ROOM)
-  RES4 Assisting nurse (ROLE)
-  RES5 Ultrasound machine (EQUIPMENT)
-Resource ids, separated by commas (blank = none): RES1,RES4,RES5
-Updated: S3 Cardiology consultation (Cardiology, referral required, needs ECG machine, Assisting nurse, Ultrasound machine)
 
 --- System administrator (SYSTEM_ADMINISTRATOR) ---
  23  Add professional
@@ -1363,46 +945,32 @@ Choice: 27
 [View activity log]
 From date, blank = first (YYYY-MM-DD): 
 To date, blank = last (YYYY-MM-DD): 
-  2026-11-02 22:31:40  ST1   IMPORT_AVAILABILITIES (8 slots)
-  2026-11-02 22:31:40  ST1   REGISTER_PATIENT P1
-  2026-11-02 22:31:40  ST1   REGISTER_PATIENT P2
-  2026-11-02 22:31:40  ST1   REGISTER_PATIENT P3
-  2026-11-02 22:31:40  ST2   ADD_EXTERNAL_PHYSICIAN EP1
-  2026-11-02 22:31:40  EP1   ISSUE_REFERRAL R1 P1
-  2026-11-02 22:31:40  HP1   ISSUE_REFERRAL R2 P2
-  2026-11-02 22:31:40  ST1   MAKE_AVAILABILITY (28 slots) HP1
-  2026-11-02 22:31:40  ST1   MAKE_AVAILABILITY (1 slots) HP5
-  2026-11-02 22:31:40  ST1   BOOK_APPOINTMENT A1 P1
-  2026-11-02 22:31:40  ST1   BOOK_APPOINTMENT A3 P2
-  2026-11-02 22:31:40  ST1   CONFIRM_APPOINTMENT A1 P1
-  2026-11-02 22:31:40  ST1   BOOK_APPOINTMENT A4 P2
-  2026-11-02 22:31:40  ST1   ADD_TO_WAITLIST W1 P3
-  2026-11-02 22:31:40  ST1   ADD_TO_WAITLIST W2 P1
-  2026-11-02 22:31:40  ST1   CHANGE_WAITLIST_PRIORITY 1 W2
-  2026-11-02 22:31:40  ST1   CANCEL_APPOINTMENT A4 P2
-  2026-11-02 22:31:40  ST1   OFFER_APPOINTMENT W2 AV4
-  2026-11-02 22:31:40  ST1   OFFER_DECLINED W2 AV4
-  2026-11-02 22:31:40  ST1   OFFER_APPOINTMENT W1 AV4
-  2026-11-02 22:31:40  ST1   OFFER_ACCEPTED W1 AV4
-  2026-11-02 22:31:40  ST1   BOOK_APPOINTMENT A5 P3
-  2026-11-02 22:31:40  ST1   OFFER_BOOKED W1
-  2026-11-02 22:31:40  ST1   RESCHEDULE_APPOINTMENT A3 P2
-  2026-11-02 22:31:41  ST1   EXPORT_CALENDAR (1 appointments) HP2
-  2026-11-02 22:31:41  ST1   EXPORT_CALENDAR (1 appointments) P1
-  2026-11-02 22:31:41  ST1   EXPORT_CALENDAR REFERRALS Cardiology (1 appointments)
-  2026-11-02 22:31:41  ST1   ACCESS_DENIED CLINICAL_ACCESS
-  2026-11-02 22:31:42  ST1   REGISTER_ARRIVAL A1 P1
-  2026-11-02 22:31:42  HP2   START_CONSULTATION C1 A1
-  2026-11-02 22:31:42  HP2   VIEW_CLINICAL_RECORD CR1 P1
-  2026-11-02 22:31:42  HP2   RECORD_CLINICAL_INFO C1
-  2026-11-02 22:31:42  HP2   START_PRESCRIPTION RX1 C1
-  2026-11-02 22:31:42  HP2   ISSUE_PRESCRIPTION RX1 C1
-  2026-11-02 22:31:42  HP2   REQUEST_FOLLOW_UP A6 C1
-  2026-11-02 22:31:42  HP2   END_CONSULTATION C1 A1
-  2026-11-02 22:31:42  HP2   VIEW_CLINICAL_RECORD CR1 P1
-  2026-11-02 22:31:42  HP2   UPDATE_REFERRAL_STATUS CLOSED R1
-  2026-11-02 22:31:42  ST2   ADD_RESOURCE RES5
-  2026-11-02 22:31:42  ST2   SET_REQUIRED_RESOURCES RES1,RES4,RES5 S3
+  2026-11-02 17:58:21  ST2   ADD_PROFESSIONAL HP1
+  2026-11-02 17:58:21  ST2   ADD_EXTERNAL_PHYSICIAN EP1
+  2026-11-02 17:58:21  ST1   IMPORT_AVAILABILITIES (4 slots)
+  2026-11-02 17:58:21  ST1   MAKE_AVAILABILITY (2 slots) HP1
+  2026-11-02 17:58:21  ST1   REGISTER_PATIENT P1
+  2026-11-02 17:58:21  ST1   REGISTER_PATIENT P2
+  2026-11-02 17:58:21  EP1   ISSUE_REFERRAL R1 P2
+  2026-11-02 17:58:21  P2    BOOK_APPOINTMENT A1 P2
+  2026-11-02 17:58:21  P2    BOOK_APPOINTMENT A2 P2
+  2026-11-02 17:58:21  ST1   ADD_TO_WAITLIST W1 P1
+  2026-11-02 17:58:21  ST1   CANCEL_APPOINTMENT A1 P2
+  2026-11-02 17:58:21  ST1   OFFER_APPOINTMENT W1 AV1
+  2026-11-02 17:58:21  ST1   OFFER_ACCEPTED W1 AV1
+  2026-11-02 17:58:21  ST1   BOOK_APPOINTMENT A3 P1
+  2026-11-02 17:58:21  ST1   OFFER_BOOKED W1
+  2026-11-02 17:58:21  ST1   CONFIRM_APPOINTMENT A3 P1
+  2026-11-02 17:58:21  ST1   REGISTER_ARRIVAL A3 P1
+  2026-11-02 17:58:21  ST1   ACCESS_DENIED CLINICAL_ACCESS
+  2026-11-02 17:58:21  HP2   START_CONSULTATION C1 A3
+  2026-11-02 17:58:21  HP2   VIEW_CLINICAL_RECORD CR1 P1
+  2026-11-02 17:58:21  HP2   RECORD_CLINICAL_INFO C1
+  2026-11-02 17:58:21  HP2   REQUEST_FOLLOW_UP A4 C1
+  2026-11-02 17:58:21  HP2   END_CONSULTATION C1 A3
+  2026-11-02 17:58:21  HP2   ISSUE_REFERRAL R2 P1
+  2026-11-02 17:58:21  ST1   BOOK_APPOINTMENT A5 P1
+  2026-11-02 17:58:22  ST1   EXPORT_CALENDAR (2 appointments) HP2
 
 --- System administrator (SYSTEM_ADMINISTRATOR) ---
  23  Add professional
@@ -1422,644 +990,9 @@ Choice: 0
 Log in (blank to exit):
   ST1  Reception, ADMINISTRATIVE_STAFF
   ST2  System administrator, SYSTEM_ADMINISTRATOR
-  HP1  Dr. Amélie Tremblay, HEALTHCARE_PROFESSIONAL
-  HP2  Dr. Marc Bouchard, HEALTHCARE_PROFESSIONAL
-  HP3  Nurse Practitioner Sophie Gagnon, HEALTHCARE_PROFESSIONAL
-  HP4  Dr. Nadia Haddad, HEALTHCARE_PROFESSIONAL
-  HP5  Dr. David Roy, HEALTHCARE_PROFESSIONAL
-  EP1  Dr. Jeanne Roy, EXTERNAL_PHYSICIAN
-  A patient logs in with their patient id.
-User id: ST1
-
---- Reception (ADMINISTRATIVE_STAFF) ---
-  1  Register patient
-  2  Search patient
-  3  Search availability
-  4  Make availability
-  5  Import availabilities from CSV
-  6  Export availabilities to CSV
-  7  Book appointment
-  8  List appointments
-  9  Confirm appointment
- 10  Reschedule appointment
- 11  Cancel appointment
- 12  Register patient arrival
- 13  Export appointments to iCalendar (.ics)
- 14  Add patient to waiting list
- 15  View waiting list
- 16  Change waiting list priority
- 17  Remove from waiting list
- 18  Offer a free slot to the waiting list
- 32  List professionals, services, locations, resources
- 33  Close appointment
- 35  Generate invoice
- 36  Register payment
-  0  Log out
-Choice: 8
-[List appointments]
-Leave a criterion blank to ignore it.
-Patient id: 
-Professional id: 
-From date (YYYY-MM-DD): 
-To date (YYYY-MM-DD): 
-  A1: 2026-11-02 10:00-11:00, Émilie Lavoie with Dr. Marc Bouchard at Clinique Centre-Ville, service Cardiology consultation, referral R1, reserved ECG machine, Assisting nurse, status COMPLETED (arrived 09:55)
-  A4: 2026-11-02 11:00-11:30, Olivier Côté with Nurse Practitioner Sophie Gagnon at Clinique Centre-Ville, service Primary care assessment, status CANCELLED
-  A5: 2026-11-02 11:00-11:30, Claire Dubois with Nurse Practitioner Sophie Gagnon at Clinique Centre-Ville, service Primary care assessment, status BOOKED
-  A6: 2026-11-04 14:00-15:00, Émilie Lavoie with Dr. Marc Bouchard at Clinique Centre-Ville, service Cardiology consultation, referral R1, reserved ECG machine, Assisting nurse, status BOOKED
-  A3: 2026-11-09 09:00-09:30, Olivier Côté with Dr. Amélie Tremblay at Clinique Centre-Ville, service General consultation, status BOOKED
-
---- Reception (ADMINISTRATIVE_STAFF) ---
-  1  Register patient
-  2  Search patient
-  3  Search availability
-  4  Make availability
-  5  Import availabilities from CSV
-  6  Export availabilities to CSV
-  7  Book appointment
-  8  List appointments
-  9  Confirm appointment
- 10  Reschedule appointment
- 11  Cancel appointment
- 12  Register patient arrival
- 13  Export appointments to iCalendar (.ics)
- 14  Add patient to waiting list
- 15  View waiting list
- 16  Change waiting list priority
- 17  Remove from waiting list
- 18  Offer a free slot to the waiting list
- 32  List professionals, services, locations, resources
- 33  Close appointment
- 35  Generate invoice
- 36  Register payment
-  0  Log out
-Choice: 15
-[View waiting list]
-Professional id (blank = any): 
-Specialty (blank = any): 
-  1. W2: Émilie Lavoie (tel 514-555-0101), any professional, Primary Care, any date to any date, WAITING
-
---- Reception (ADMINISTRATIVE_STAFF) ---
-  1  Register patient
-  2  Search patient
-  3  Search availability
-  4  Make availability
-  5  Import availabilities from CSV
-  6  Export availabilities to CSV
-  7  Book appointment
-  8  List appointments
-  9  Confirm appointment
- 10  Reschedule appointment
- 11  Cancel appointment
- 12  Register patient arrival
- 13  Export appointments to iCalendar (.ics)
- 14  Add patient to waiting list
- 15  View waiting list
- 16  Change waiting list priority
- 17  Remove from waiting list
- 18  Offer a free slot to the waiting list
- 32  List professionals, services, locations, resources
- 33  Close appointment
- 35  Generate invoice
- 36  Register payment
-  0  Log out
-Choice: 0
-
-Log in (blank to exit):
-  ST1  Reception, ADMINISTRATIVE_STAFF
-  ST2  System administrator, SYSTEM_ADMINISTRATOR
-  HP1  Dr. Amélie Tremblay, HEALTHCARE_PROFESSIONAL
-  HP2  Dr. Marc Bouchard, HEALTHCARE_PROFESSIONAL
-  HP3  Nurse Practitioner Sophie Gagnon, HEALTHCARE_PROFESSIONAL
-  HP4  Dr. Nadia Haddad, HEALTHCARE_PROFESSIONAL
-  HP5  Dr. David Roy, HEALTHCARE_PROFESSIONAL
-  EP1  Dr. Jeanne Roy, EXTERNAL_PHYSICIAN
-  A patient logs in with their patient id.
-User id: ST2
-
---- System administrator (SYSTEM_ADMINISTRATOR) ---
- 23  Add professional
- 24  Update professional
- 25  Add staff member
- 26  Assign role
- 27  View activity log
- 28  Add medical service
- 29  Add resource
- 30  Remove resource
- 31  Set the resources a service requires
- 32  List professionals, services, locations, resources
- 34  Add external physician
-  0  Log out
-Choice: 28
-[Add medical service]
-Service name: Travel certificate
-Specialty: Family Medicine
-Referral required? (Y/N): N
-Covered by RAMQ? (Y/N): N
-Added: S6 Travel certificate (Family Medicine, not covered by RAMQ)
-
---- System administrator (SYSTEM_ADMINISTRATOR) ---
- 23  Add professional
- 24  Update professional
- 25  Add staff member
- 26  Assign role
- 27  View activity log
- 28  Add medical service
- 29  Add resource
- 30  Remove resource
- 31  Set the resources a service requires
- 32  List professionals, services, locations, resources
- 34  Add external physician
-  0  Log out
-Choice: 0
-
-Log in (blank to exit):
-  ST1  Reception, ADMINISTRATIVE_STAFF
-  ST2  System administrator, SYSTEM_ADMINISTRATOR
-  HP1  Dr. Amélie Tremblay, HEALTHCARE_PROFESSIONAL
-  HP2  Dr. Marc Bouchard, HEALTHCARE_PROFESSIONAL
-  HP3  Nurse Practitioner Sophie Gagnon, HEALTHCARE_PROFESSIONAL
-  HP4  Dr. Nadia Haddad, HEALTHCARE_PROFESSIONAL
-  HP5  Dr. David Roy, HEALTHCARE_PROFESSIONAL
-  EP1  Dr. Jeanne Roy, EXTERNAL_PHYSICIAN
-  A patient logs in with their patient id.
-User id: ST1
-
---- Reception (ADMINISTRATIVE_STAFF) ---
-  1  Register patient
-  2  Search patient
-  3  Search availability
-  4  Make availability
-  5  Import availabilities from CSV
-  6  Export availabilities to CSV
-  7  Book appointment
-  8  List appointments
-  9  Confirm appointment
- 10  Reschedule appointment
- 11  Cancel appointment
- 12  Register patient arrival
- 13  Export appointments to iCalendar (.ics)
- 14  Add patient to waiting list
- 15  View waiting list
- 16  Change waiting list priority
- 17  Remove from waiting list
- 18  Offer a free slot to the waiting list
- 32  List professionals, services, locations, resources
- 33  Close appointment
- 35  Generate invoice
- 36  Register payment
-  0  Log out
-Choice: 7
-[Book appointment]
-Patient id (blank to search): P3
-  S1 General consultation (Family Medicine)
-  S2 Primary care assessment (Primary Care)
-  S3 Cardiology consultation (Cardiology, referral required, needs ECG machine, Assisting nurse, Ultrasound machine)
-  S4 Dermatology consultation (Dermatology, referral required, not covered by RAMQ, needs Procedure room)
-  S5 Orthopedic evaluation (Orthopedics, referral required, needs X-ray room, Assisting nurse)
-  S6 Travel certificate (Family Medicine, not covered by RAMQ)
-Service id: S6
-  HP1   Dr. Amélie Tremblay                Family Medicine    at L1, slots: 30
-Professional id: HP1
-  L1 Clinique Centre-Ville
-  L2 Clinique Rosemont
-Location id [L1]: 
-First open slots:
-  AV1   2026-11-02 09:00-09:30  Dr. Amélie Tremblay (Family Medicine) at L1  [AVAILABLE]
-  AV2   2026-11-02 09:30-10:00  Dr. Amélie Tremblay (Family Medicine) at L1  [AVAILABLE]
-  AV9   2026-11-02 10:00-10:30  Dr. Amélie Tremblay (Family Medicine) at L1  [AVAILABLE]
-  AV10  2026-11-02 10:30-11:00  Dr. Amélie Tremblay (Family Medicine) at L1  [AVAILABLE]
-  AV11  2026-11-02 11:00-11:30  Dr. Amélie Tremblay (Family Medicine) at L1  [AVAILABLE]
-Date (YYYY-MM-DD): 2026-11-02
-Time (HH:MM): 11:30
-Slot held: AV12  2026-11-02 11:30-12:00  Dr. Amélie Tremblay (Family Medicine) at L1  [AVAILABLE]
-no referral required, booking may proceed
-Booked: A7: 2026-11-02 11:30-12:00, Claire Dubois with Dr. Amélie Tremblay at Clinique Centre-Ville, service Travel certificate, status BOOKED
-
---- Reception (ADMINISTRATIVE_STAFF) ---
-  1  Register patient
-  2  Search patient
-  3  Search availability
-  4  Make availability
-  5  Import availabilities from CSV
-  6  Export availabilities to CSV
-  7  Book appointment
-  8  List appointments
-  9  Confirm appointment
- 10  Reschedule appointment
- 11  Cancel appointment
- 12  Register patient arrival
- 13  Export appointments to iCalendar (.ics)
- 14  Add patient to waiting list
- 15  View waiting list
- 16  Change waiting list priority
- 17  Remove from waiting list
- 18  Offer a free slot to the waiting list
- 32  List professionals, services, locations, resources
- 33  Close appointment
- 35  Generate invoice
- 36  Register payment
-  0  Log out
-Choice: 9
-[Confirm appointment]
-Appointment id: A7
-Confirmed: A7: 2026-11-02 11:30-12:00, Claire Dubois with Dr. Amélie Tremblay at Clinique Centre-Ville, service Travel certificate, status CONFIRMED
-
---- Reception (ADMINISTRATIVE_STAFF) ---
-  1  Register patient
-  2  Search patient
-  3  Search availability
-  4  Make availability
-  5  Import availabilities from CSV
-  6  Export availabilities to CSV
-  7  Book appointment
-  8  List appointments
-  9  Confirm appointment
- 10  Reschedule appointment
- 11  Cancel appointment
- 12  Register patient arrival
- 13  Export appointments to iCalendar (.ics)
- 14  Add patient to waiting list
- 15  View waiting list
- 16  Change waiting list priority
- 17  Remove from waiting list
- 18  Offer a free slot to the waiting list
- 32  List professionals, services, locations, resources
- 33  Close appointment
- 35  Generate invoice
- 36  Register payment
-  0  Log out
-Choice: 12
-[Register patient arrival]
-Patient id (blank to search): P3
-  A5: 2026-11-02 11:00-11:30, Claire Dubois with Nurse Practitioner Sophie Gagnon at Clinique Centre-Ville, service Primary care assessment, status BOOKED
-  A7: 2026-11-02 11:30-12:00, Claire Dubois with Dr. Amélie Tremblay at Clinique Centre-Ville, service Travel certificate, status CONFIRMED
-Arrival time, blank = now (HH:MM): 11:25
-Arrived: A7: 2026-11-02 11:30-12:00, Claire Dubois with Dr. Amélie Tremblay at Clinique Centre-Ville, service Travel certificate, status ARRIVED (arrived 11:25)
-
---- Reception (ADMINISTRATIVE_STAFF) ---
-  1  Register patient
-  2  Search patient
-  3  Search availability
-  4  Make availability
-  5  Import availabilities from CSV
-  6  Export availabilities to CSV
-  7  Book appointment
-  8  List appointments
-  9  Confirm appointment
- 10  Reschedule appointment
- 11  Cancel appointment
- 12  Register patient arrival
- 13  Export appointments to iCalendar (.ics)
- 14  Add patient to waiting list
- 15  View waiting list
- 16  Change waiting list priority
- 17  Remove from waiting list
- 18  Offer a free slot to the waiting list
- 32  List professionals, services, locations, resources
- 33  Close appointment
- 35  Generate invoice
- 36  Register payment
-  0  Log out
-Choice: 0
-
-Log in (blank to exit):
-  ST1  Reception, ADMINISTRATIVE_STAFF
-  ST2  System administrator, SYSTEM_ADMINISTRATOR
-  HP1  Dr. Amélie Tremblay, HEALTHCARE_PROFESSIONAL
-  HP2  Dr. Marc Bouchard, HEALTHCARE_PROFESSIONAL
-  HP3  Nurse Practitioner Sophie Gagnon, HEALTHCARE_PROFESSIONAL
-  HP4  Dr. Nadia Haddad, HEALTHCARE_PROFESSIONAL
-  HP5  Dr. David Roy, HEALTHCARE_PROFESSIONAL
-  EP1  Dr. Jeanne Roy, EXTERNAL_PHYSICIAN
-  A patient logs in with their patient id.
-User id: HP1
-
---- Dr. Amélie Tremblay (HEALTHCARE_PROFESSIONAL) ---
- 19  Conduct consultation
- 20  View clinical record
- 21  Issue referral
- 22  Update referral status
- 32  List professionals, services, locations, resources
- 33  Close appointment
-  0  Log out
-Choice: 19
-[Conduct consultation]
-  A7: 2026-11-02 11:30-12:00, Claire Dubois with Dr. Amélie Tremblay at Clinique Centre-Ville, service Travel certificate, status ARRIVED (arrived 11:25)
-Appointment id: A7
-Consultation C2 with P3   Claire Dubois          born 1978-12-24  tel 514-555-0103  ins. DUBC78622415 (RAMQ)
-Clinical record CR3 of Claire Dubois:
-  no consultation yet
-Observations: Fit to travel
-Diagnoses: No condition
-Treatment recommendations: None
-Follow-up requirements: 
-Clinical information saved.
-Issue a prescription? (Y/N): N
-Book a follow-up appointment? (Y/N): N
-Close and finalize the appointment? (Y/N): Y
-Additional notes: 
-Finalized: A7: 2026-11-02 11:30-12:00, Claire Dubois with Dr. Amélie Tremblay at Clinique Centre-Ville, service Travel certificate, status COMPLETED (arrived 11:25)
-
---- Dr. Amélie Tremblay (HEALTHCARE_PROFESSIONAL) ---
- 19  Conduct consultation
- 20  View clinical record
- 21  Issue referral
- 22  Update referral status
- 32  List professionals, services, locations, resources
- 33  Close appointment
-  0  Log out
-Choice: 0
-
-Log in (blank to exit):
-  ST1  Reception, ADMINISTRATIVE_STAFF
-  ST2  System administrator, SYSTEM_ADMINISTRATOR
-  HP1  Dr. Amélie Tremblay, HEALTHCARE_PROFESSIONAL
-  HP2  Dr. Marc Bouchard, HEALTHCARE_PROFESSIONAL
-  HP3  Nurse Practitioner Sophie Gagnon, HEALTHCARE_PROFESSIONAL
-  HP4  Dr. Nadia Haddad, HEALTHCARE_PROFESSIONAL
-  HP5  Dr. David Roy, HEALTHCARE_PROFESSIONAL
-  EP1  Dr. Jeanne Roy, EXTERNAL_PHYSICIAN
-  A patient logs in with their patient id.
-User id: ST1
-
---- Reception (ADMINISTRATIVE_STAFF) ---
-  1  Register patient
-  2  Search patient
-  3  Search availability
-  4  Make availability
-  5  Import availabilities from CSV
-  6  Export availabilities to CSV
-  7  Book appointment
-  8  List appointments
-  9  Confirm appointment
- 10  Reschedule appointment
- 11  Cancel appointment
- 12  Register patient arrival
- 13  Export appointments to iCalendar (.ics)
- 14  Add patient to waiting list
- 15  View waiting list
- 16  Change waiting list priority
- 17  Remove from waiting list
- 18  Offer a free slot to the waiting list
- 32  List professionals, services, locations, resources
- 33  Close appointment
- 35  Generate invoice
- 36  Register payment
-  0  Log out
-Choice: 35
-[Generate invoice]
-Appointment id: A1
-Error: covered by insurance
-
---- Reception (ADMINISTRATIVE_STAFF) ---
-  1  Register patient
-  2  Search patient
-  3  Search availability
-  4  Make availability
-  5  Import availabilities from CSV
-  6  Export availabilities to CSV
-  7  Book appointment
-  8  List appointments
-  9  Confirm appointment
- 10  Reschedule appointment
- 11  Cancel appointment
- 12  Register patient arrival
- 13  Export appointments to iCalendar (.ics)
- 14  Add patient to waiting list
- 15  View waiting list
- 16  Change waiting list priority
- 17  Remove from waiting list
- 18  Offer a free slot to the waiting list
- 32  List professionals, services, locations, resources
- 33  Close appointment
- 35  Generate invoice
- 36  Register payment
-  0  Log out
-Choice: 35
-[Generate invoice]
-Appointment id: A7
-Appointment: A7: 2026-11-02 11:30-12:00, Claire Dubois with Dr. Amélie Tremblay at Clinique Centre-Ville, service Travel certificate, status COMPLETED (arrived 11:25)
-Patient: P3   Claire Dubois          born 1978-12-24  tel 514-555-0103  ins. DUBC78622415 (RAMQ)
-Service: S6 Travel certificate (Family Medicine, not covered by RAMQ)
-Fee description (blank = done): Travel certificate
-Amount: 40
-fee recorded, running total 40.00
-Fee description (blank = done): Photocopy
-Amount: 2.50
-fee recorded, running total 42.50
-Fee description (blank = done): 
-Invoice INV1 generated, total 42.50
-
---- Reception (ADMINISTRATIVE_STAFF) ---
-  1  Register patient
-  2  Search patient
-  3  Search availability
-  4  Make availability
-  5  Import availabilities from CSV
-  6  Export availabilities to CSV
-  7  Book appointment
-  8  List appointments
-  9  Confirm appointment
- 10  Reschedule appointment
- 11  Cancel appointment
- 12  Register patient arrival
- 13  Export appointments to iCalendar (.ics)
- 14  Add patient to waiting list
- 15  View waiting list
- 16  Change waiting list priority
- 17  Remove from waiting list
- 18  Offer a free slot to the waiting list
- 32  List professionals, services, locations, resources
- 33  Close appointment
- 35  Generate invoice
- 36  Register payment
-  0  Log out
-Choice: 36
-[Register payment]
-Invoice number: INV1
-INV1 of 2026-11-02 for appointment A7, Claire Dubois: total 42.50, balance 42.50, UNPAID
-  fee Travel certificate 40.00
-  fee Photocopy 2.50
-Outstanding balance: 42.50
-Amount: 20
-Payment method: Cash
-Payment confirmed, invoice INV1 is PARTIALLY_PAID, balance 22.50
-
---- Reception (ADMINISTRATIVE_STAFF) ---
-  1  Register patient
-  2  Search patient
-  3  Search availability
-  4  Make availability
-  5  Import availabilities from CSV
-  6  Export availabilities to CSV
-  7  Book appointment
-  8  List appointments
-  9  Confirm appointment
- 10  Reschedule appointment
- 11  Cancel appointment
- 12  Register patient arrival
- 13  Export appointments to iCalendar (.ics)
- 14  Add patient to waiting list
- 15  View waiting list
- 16  Change waiting list priority
- 17  Remove from waiting list
- 18  Offer a free slot to the waiting list
- 32  List professionals, services, locations, resources
- 33  Close appointment
- 35  Generate invoice
- 36  Register payment
-  0  Log out
-Choice: 36
-[Register payment]
-Invoice number: INV1
-INV1 of 2026-11-02 for appointment A7, Claire Dubois: total 42.50, balance 22.50, PARTIALLY_PAID
-  fee Travel certificate 40.00
-  fee Photocopy 2.50
-Outstanding balance: 22.50
-Amount: 22.50
-Payment method: Debit card
-Payment confirmed, invoice INV1 is PAID, balance 0.00
-
---- Reception (ADMINISTRATIVE_STAFF) ---
-  1  Register patient
-  2  Search patient
-  3  Search availability
-  4  Make availability
-  5  Import availabilities from CSV
-  6  Export availabilities to CSV
-  7  Book appointment
-  8  List appointments
-  9  Confirm appointment
- 10  Reschedule appointment
- 11  Cancel appointment
- 12  Register patient arrival
- 13  Export appointments to iCalendar (.ics)
- 14  Add patient to waiting list
- 15  View waiting list
- 16  Change waiting list priority
- 17  Remove from waiting list
- 18  Offer a free slot to the waiting list
- 32  List professionals, services, locations, resources
- 33  Close appointment
- 35  Generate invoice
- 36  Register payment
-  0  Log out
-Choice: 36
-[Register payment]
-Invoice number: INV1
-Error: already paid
-
---- Reception (ADMINISTRATIVE_STAFF) ---
-  1  Register patient
-  2  Search patient
-  3  Search availability
-  4  Make availability
-  5  Import availabilities from CSV
-  6  Export availabilities to CSV
-  7  Book appointment
-  8  List appointments
-  9  Confirm appointment
- 10  Reschedule appointment
- 11  Cancel appointment
- 12  Register patient arrival
- 13  Export appointments to iCalendar (.ics)
- 14  Add patient to waiting list
- 15  View waiting list
- 16  Change waiting list priority
- 17  Remove from waiting list
- 18  Offer a free slot to the waiting list
- 32  List professionals, services, locations, resources
- 33  Close appointment
- 35  Generate invoice
- 36  Register payment
-  0  Log out
-Choice: 0
-
-Log in (blank to exit):
-  ST1  Reception, ADMINISTRATIVE_STAFF
-  ST2  System administrator, SYSTEM_ADMINISTRATOR
-  HP1  Dr. Amélie Tremblay, HEALTHCARE_PROFESSIONAL
-  HP2  Dr. Marc Bouchard, HEALTHCARE_PROFESSIONAL
-  HP3  Nurse Practitioner Sophie Gagnon, HEALTHCARE_PROFESSIONAL
-  HP4  Dr. Nadia Haddad, HEALTHCARE_PROFESSIONAL
-  HP5  Dr. David Roy, HEALTHCARE_PROFESSIONAL
-  EP1  Dr. Jeanne Roy, EXTERNAL_PHYSICIAN
-  A patient logs in with their patient id.
-User id: P1
-
---- Émilie Lavoie (PATIENT) ---
-  7  Book appointment
- 10  Reschedule appointment
- 11  Cancel appointment
- 32  List professionals, services, locations, resources
-  0  Log out
-Choice: 7
-[Book appointment]
-  S1 General consultation (Family Medicine)
-  S2 Primary care assessment (Primary Care)
-  S3 Cardiology consultation (Cardiology, referral required, needs ECG machine, Assisting nurse, Ultrasound machine)
-  S4 Dermatology consultation (Dermatology, referral required, not covered by RAMQ, needs Procedure room)
-  S5 Orthopedic evaluation (Orthopedics, referral required, needs X-ray room, Assisting nurse)
-  S6 Travel certificate (Family Medicine, not covered by RAMQ)
-Service id: S1
-  HP1   Dr. Amélie Tremblay                Family Medicine    at L1, slots: 30
-Professional id: HP1
-  L1 Clinique Centre-Ville
-  L2 Clinique Rosemont
-Location id [L1]: 
-First open slots:
-  AV1   2026-11-02 09:00-09:30  Dr. Amélie Tremblay (Family Medicine) at L1  [AVAILABLE]
-  AV2   2026-11-02 09:30-10:00  Dr. Amélie Tremblay (Family Medicine) at L1  [AVAILABLE]
-  AV9   2026-11-02 10:00-10:30  Dr. Amélie Tremblay (Family Medicine) at L1  [AVAILABLE]
-  AV10  2026-11-02 10:30-11:00  Dr. Amélie Tremblay (Family Medicine) at L1  [AVAILABLE]
-  AV11  2026-11-02 11:00-11:30  Dr. Amélie Tremblay (Family Medicine) at L1  [AVAILABLE]
-Date (YYYY-MM-DD): 2026-11-09
-Time (HH:MM): 10:00
-Slot held: AV15  2026-11-09 10:00-10:30  Dr. Amélie Tremblay (Family Medicine) at L1  [AVAILABLE]
-no referral required, booking may proceed
-Booked: A8: 2026-11-09 10:00-10:30, Émilie Lavoie with Dr. Amélie Tremblay at Clinique Centre-Ville, service General consultation, status BOOKED
-
---- Émilie Lavoie (PATIENT) ---
-  7  Book appointment
- 10  Reschedule appointment
- 11  Cancel appointment
- 32  List professionals, services, locations, resources
-  0  Log out
-Choice: 11
-[Cancel appointment]
-  A6: 2026-11-04 14:00-15:00, Émilie Lavoie with Dr. Marc Bouchard at Clinique Centre-Ville, service Cardiology consultation, referral R1, reserved ECG machine, Assisting nurse, status BOOKED
-  A8: 2026-11-09 10:00-10:30, Émilie Lavoie with Dr. Amélie Tremblay at Clinique Centre-Ville, service General consultation, status BOOKED
-Appointment id: A8
-Cancelled: A8: 2026-11-09 10:00-10:30, Émilie Lavoie with Dr. Amélie Tremblay at Clinique Centre-Ville, service General consultation, status CANCELLED
-
---- Émilie Lavoie (PATIENT) ---
-  7  Book appointment
- 10  Reschedule appointment
- 11  Cancel appointment
- 32  List professionals, services, locations, resources
-  0  Log out
-Choice: 11
-[Cancel appointment]
-  A6: 2026-11-04 14:00-15:00, Émilie Lavoie with Dr. Marc Bouchard at Clinique Centre-Ville, service Cardiology consultation, referral R1, reserved ECG machine, Assisting nurse, status BOOKED
-Appointment id: A3
-Error: access denied
-
---- Émilie Lavoie (PATIENT) ---
-  7  Book appointment
- 10  Reschedule appointment
- 11  Cancel appointment
- 32  List professionals, services, locations, resources
-  0  Log out
-Choice: 0
-
-Log in (blank to exit):
-  ST1  Reception, ADMINISTRATIVE_STAFF
-  ST2  System administrator, SYSTEM_ADMINISTRATOR
-  HP1  Dr. Amélie Tremblay, HEALTHCARE_PROFESSIONAL
-  HP2  Dr. Marc Bouchard, HEALTHCARE_PROFESSIONAL
-  HP3  Nurse Practitioner Sophie Gagnon, HEALTHCARE_PROFESSIONAL
-  HP4  Dr. Nadia Haddad, HEALTHCARE_PROFESSIONAL
-  HP5  Dr. David Roy, HEALTHCARE_PROFESSIONAL
+  HP1  Dr. Marc Bouchard, HEALTHCARE_PROFESSIONAL
+  HP2  Dr. Amélie Tremblay, HEALTHCARE_PROFESSIONAL
+  HP3  Dr. Karim Lefebvre, HEALTHCARE_PROFESSIONAL
   EP1  Dr. Jeanne Roy, EXTERNAL_PHYSICIAN
   A patient logs in with their patient id.
 User id: 

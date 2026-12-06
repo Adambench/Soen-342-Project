@@ -5,7 +5,9 @@ import ats.domain.Patient;
 import ats.domain.Permission;
 
 import java.time.LocalDate;
+import java.util.Comparator;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /** UC1 Register patient, UC2 Search patient. */
 public class PatientController {
@@ -28,5 +30,13 @@ public class PatientController {
     public List<Patient> searchPatient(String criteria) {
         session.require(Permission.SEARCH_PATIENT);
         return patients.search(criteria);
+    }
+
+    /** Every registered patient, by id, so that staff can pick one without searching. */
+    public List<Patient> listPatients() {
+        session.require(Permission.SEARCH_PATIENT);
+        return patients.getAll().stream()
+                .sorted(Comparator.comparingInt(p -> Integer.parseInt(p.getPatientId().substring(1))))
+                .collect(Collectors.toList());
     }
 }

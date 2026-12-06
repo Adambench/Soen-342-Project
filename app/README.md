@@ -52,10 +52,19 @@ java -jar target/ats.jar --db=data/demo.db --today=2026-11-02 < demo/demo_input_
 java -jar target/ats.jar --db=data/demo.db --today=2026-11-02 < demo/demo_input_2.txt
 ```
 
-The expected output of both runs is in `demo/sample_output.txt`.
+The expected output of both runs is in `demo/sample_output.txt`. `demo/DEMO_SCRIPT.md` is the same scenario step by step, for the demo video.
 
-1. **First run:** CSV import, patients, an external physician, referrals from that physician and from a professional, making availabilities, bookings (including a slot that is taken, a missing referral and a resource that is taken), waiting list, cancellation with an offer by phone, rescheduling (with no eligible patient for the freed slot), the three calendar exports, CSV export, and a denied access.
-2. **Second run** (a restart on the same database): arrival, consultation with follow-up and additional notes, clinical record, referral status, resources, activity log, a prescription, an invoice with its payments, and a patient's own session.
+The story has two patients. Olivier hurt his knee and is referred to an orthopedist; Émilie has chest pain and needs a cardiologist. Both services need the clinic's only Assisting nurse. `demo/clinic_schedule.csv` holds Dr. Tremblay's slots (family medicine, 9:00 on Nov 2, 3 and 9) and Dr. Lefebvre's (orthopedics, Thursday Nov 5 at 10:00).
+
+1. **First run:**
+   - Setup: the system administrator adds the cardiologist, Dr. Bouchard (HP1), and an external physician, Dr. Roy (EP1). Reception imports Dr. Tremblay (HP2) and Dr. Lefebvre (HP3) from the CSV, makes Dr. Bouchard's availabilities (Thursday and Friday at 10:00), exports all the slots to CSV, and registers Émilie (P1) and Olivier (P2).
+   - Olivier: Dr. Roy refers him to orthopedics. Olivier logs in himself, books Dr. Tremblay at 9:00 today, then books Dr. Lefebvre on Thursday at 10:00. The referral is linked, and the X-ray room and the Assisting nurse are reserved.
+   - Émilie calls the reception. The cardiologist is refused because she has no referral. Dr. Tremblay at 9:00 today is taken, so the next slots are proposed; she only wants today, so she goes on the waiting list.
+   - Olivier cancels his 9:00. The freed slot is offered to Émilie, and she accepts. Reception confirms the appointment and registers her arrival, then tries to start the consultation and is refused (logged).
+   - Dr. Tremblay conducts the consultation, books a follow-up, closes the appointment with additional notes, and refers Émilie to cardiology.
+   - Reception books the cardiologist on Thursday at 10:00. This is refused: the nurse is already reserved for Olivier. On Friday at 10:00 it works, and the ECG machine and the nurse are reserved.
+   - Reception exports Dr. Tremblay's calendar to iCal. The file has no patient names, and Olivier's cancelled appointment is left out.
+2. **Second run** (a restart on the same database): the system administrator views the activity log, which still holds everything from the first run.
 
 ## Features
 
