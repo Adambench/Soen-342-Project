@@ -149,39 +149,3 @@ An event holds the appointment id, the professional and service, the time, the l
 | Concrete Table Inheritance | `User`: `administrative_staff` and `healthcare_professional` (which also holds the external physicians, as `referral.referring_professional_id` points there) |
 
 The tables are in `src/main/resources/schema.sql` and follow `artifacts/iteration3/system_data_model.png`. All data is loaded when the program starts, so only one program at a time should use a database file.
-
-## Where the artifacts disagree
-
-Iteration 3 was followed first, then iteration 2, then iteration 1.
-
-| Conflict | What the code does |
-|---|---|
-| The data model has no table for consultations, roles, administrative staff, prescriptions or billing | Extra tables: `consultation`, `user_role`, `administrative_staff`, `medication`, `prescription`, `prescribed_medication`, `invoice`, `fee`, `payment` |
-| External physicians are a class of the domain model, but `referral` points to `healthcare_professional` | They are rows of that table, with the role `EXTERNAL_PHYSICIAN` |
-| `appointment.availability_id` is required and unique, but a cancellation frees the slot | A cancelled appointment keeps the reference; the index is unique only among the others |
-| The domain model gives a waitlist entry a description; the data model, class diagram and SSD do not | Derived from the request, not stored |
-| Staff "manage" appointments and waitlist entries, and an entry "is offered" an appointment (domain model), with no column for either | Extra tables `appointment_manager`, `waitlist_manager`, `waitlist_offered` |
-| "Manages" has exactly one staff member, but patients book too | The staff member who last handled it; none until one does |
-| The class diagram says an export has no clinical notes; the sequence diagram puts the additional notes in the description | Follows the sequence diagram |
-| The referral sequence diagram returns the status "pending", which is not a referral status | A new referral is `OPEN` |
-| The arrival sequence diagram (iteration 2) has `registerArrival(arrivalTime)`; CO12 (iteration 1) has `registerArrival(appointmentId)` | Follows the sequence diagram; with several appointments that day, the earliest still awaited |
-| `ActivityLog.record(userId, action, subjectId, relatedId)` has no place for a detail | The detail is part of the action, for example `UPDATE_REFERRAL_STATUS CLOSED` |
-| Billing and prescriptions are in iterations 1 and 2, not in the iteration 3 use case diagram | Implemented, from the iteration 2 diagrams |
-| The arrival sequence diagram asks for a confirmed appointment; CO12 also accepts a booked one | Confirmed only |
-
-List appointments, View clinical record, Add medical service and the reference data list are not use cases of the iteration 3 diagram; they are kept to make the program usable.
-
-## Assumptions
-
-- A patient logs in with their patient id, without a password, like the other users.
-- Billing belongs to the administrative staff. Only the professional of a consultation prescribes in it.
-- Only a completed appointment can be invoiced (CO22). Amounts have at most two decimals.
-- When a patient frees a slot, staff offer it to the waiting list with command 18.
-- The CSV file has only the seven columns of the diagrams, so it holds neither the location nor the booking status: imported slots are open and at the default location.
-- A booked appointment takes a whole availability slot, so its length is the length of the slot.
-- The working hours of a professional (CO27, CO28) are stored as the availabilities they produce. New working hours replace the free slots of their date range.
-- The type of a referral is the requested specialty, or else the first specialty of the requested professional.
-- A date in the past is not refused when booking, because the contracts do not ask for it. The program prints a note.
-- Arrival can only be registered on the day of the appointment.
-- A patient is only added to the waiting list when no free slot matches the request.
-- A failed save stops the program. The database keeps the state before the failed operation.
