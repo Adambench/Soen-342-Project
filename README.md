@@ -12,6 +12,8 @@ Adam Benchekroun 40306874
 - [`poc/`](poc/README.md): the proof of concept of Iteration II.
 - `artifacts/`: reports and diagrams.
 
+# The demo video
+The demo video is in iteration 4 under the name demo video. Inside there's a link to the video
  
 # Appointment Tracking System
 
